@@ -7,6 +7,8 @@ import { Loader2, Star, Timer, CheckCircle2, Zap } from "lucide-react";
 import { Product, Checkout, CheckoutConfig } from "@shared/schema";
 import { useState, useEffect } from "react";
 import { SiPaypal } from "react-icons/si";
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
 
 declare global {
   interface Window {
@@ -370,31 +372,30 @@ export default function PublicCheckout() {
               {config.showPhone && (
                 <div className="space-y-1">
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Número de Telefone</label>
-                  <div className="flex gap-2">
-                    <div 
-                      className="w-[80px] h-11 px-3 rounded-md border border-gray-300 flex items-center justify-center text-sm font-medium"
-                      style={{ 
-                        backgroundColor: config.backgroundColor, 
-                        color: config.textColor,
-                        borderColor: '#d1d5db'
-                      }}
-                    >
-                      +55
-                    </div>
-                    <input 
-                      type="tel"
-                      placeholder="(00) 00000-0000"
-                      className="flex-1 h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
-                      style={{ 
-                        backgroundColor: config.backgroundColor, 
-                        color: config.textColor,
-                        // @ts-ignore
-                        '--tw-ring-color': config.primaryColor,
-                        borderColor: '#d1d5db'
-                      } as React.CSSProperties}
-                      data-testid="input-phone"
-                    />
-                  </div>
+                  <PhoneInput
+                    country={'br'}
+                    enableSearch={true}
+                    inputStyle={{
+                      width: '100%',
+                      height: '44px',
+                      backgroundColor: config.backgroundColor,
+                      color: config.textColor,
+                      borderColor: '#d1d5db',
+                      fontSize: '14px'
+                    }}
+                    containerStyle={{
+                      width: '100%'
+                    }}
+                    buttonStyle={{
+                      backgroundColor: config.backgroundColor,
+                      borderColor: '#d1d5db'
+                    }}
+                    dropdownStyle={{
+                      backgroundColor: '#ffffff',
+                      color: '#000000'
+                    }}
+                    placeholder="(00) 00000-0000"
+                  />
                 </div>
               )}
               {config.showAddress && (

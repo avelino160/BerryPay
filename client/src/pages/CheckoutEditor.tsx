@@ -15,6 +15,8 @@ import { useToast } from "@/hooks/use-toast";
 import { CheckoutConfig } from "@shared/schema";
 import { SiPaypal } from "react-icons/si";
 import ColorPicker from 'react-best-gradient-color-picker';
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
 
 const defaultConfig: CheckoutConfig = {
   timerMinutes: 10,
@@ -952,25 +954,30 @@ export default function CheckoutEditor() {
                     {config.showPhone && (
                       <div className="space-y-1">
                         <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Celular</label>
-                        <div className="flex gap-2">
-                          <div className="w-[80px] h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm bg-zinc-100 opacity-50">
-                            +55
-                          </div>
-                          <input 
-                            type="tel"
-                            placeholder="(00) 00000-0000"
-                            className="flex-1 h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
-                            style={{ 
-                              backgroundColor: config.backgroundColor, 
-                              color: config.textColor,
-                              // @ts-ignore
-                              '--tw-ring-color': config.primaryColor,
-                              borderColor: '#d1d5db'
-                            } as React.CSSProperties}
-                            data-testid="input-phone"
-                            required
-                          />
-                        </div>
+                        <PhoneInput
+                          country={'br'}
+                          enableSearch={true}
+                          inputStyle={{
+                            width: '100%',
+                            height: '44px',
+                            backgroundColor: config.backgroundColor,
+                            color: config.textColor,
+                            borderColor: '#d1d5db',
+                            fontSize: '14px'
+                          }}
+                          containerStyle={{
+                            width: '100%'
+                          }}
+                          buttonStyle={{
+                            backgroundColor: config.backgroundColor,
+                            borderColor: '#d1d5db'
+                          }}
+                          dropdownStyle={{
+                            backgroundColor: '#ffffff',
+                            color: '#000000'
+                          }}
+                          placeholder="(00) 00000-0000"
+                        />
                       </div>
                     )}
                     {config.showAddress && (
