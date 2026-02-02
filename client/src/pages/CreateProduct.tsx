@@ -47,11 +47,16 @@ export default function CreateProduct() {
     if (!isStepValid()) {
       setShowErrors(true);
       
+      const hasLink = newProduct.deliveryUrl.trim() !== "";
+      const isUrlInvalid = hasLink && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim());
+
       toast({ 
         title: "Campos obrigatórios", 
         description: step === 1 
           ? "Por favor, preencha todos os campos obrigatórios."
-          : "Por favor, adicione os arquivos para entrega do produto.", 
+          : isUrlInvalid
+            ? "Por favor, insira um link válido com domínio."
+            : "Por favor, forneça um link ou adicione arquivos para entrega.", 
         variant: "destructive" 
       });
       return;
@@ -79,8 +84,19 @@ export default function CreateProduct() {
       return newProduct.name.trim() !== "" && newProduct.price.trim() !== "" && newProduct.description.trim() !== "";
     }
     if (step === 2) {
-      // Products now always use files, so we check if files are selected
-      return deliveryFiles.length > 0;
+      // Validate that either a delivery link is provided OR files are uploaded
+      const hasLink = newProduct.deliveryUrl.trim() !== "";
+      const hasFiles = deliveryFiles.length > 0;
+      
+      if (!hasLink && !hasFiles) return false;
+      
+      // If a link is provided, it must be valid
+      if (hasLink) {
+        const urlPattern = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+        return urlPattern.test(newProduct.deliveryUrl.trim());
+      }
+      
+      return true;
     }
     return true;
   };
@@ -89,11 +105,16 @@ export default function CreateProduct() {
     if (!isStepValid()) {
       setShowErrors(true);
       
+      const hasLink = newProduct.deliveryUrl.trim() !== "";
+      const isUrlInvalid = hasLink && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim());
+
       toast({
         title: "Campos obrigatórios",
         description: step === 1 
           ? "Preencha o nome, descrição e preço do produto para continuar."
-          : "Selecione pelo menos um arquivo para entrega do produto.",
+          : isUrlInvalid 
+            ? "Por favor, insira um link válido com domínio."
+            : "Forneça um link de acesso ou adicione arquivos para a entrega.",
         variant: "destructive"
       });
       return;
@@ -286,94 +307,100 @@ export default function CreateProduct() {
             {step === 2 && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center gap-2 text-zinc-300 font-medium pb-2 border-b border-zinc-800/50">
-                  <FileText className="w-4 h-4 text-purple-500" />
-                  Arquivos para Entrega
+                  <Send className="w-4 h-4 text-purple-500" />
+                  Entrega do Produto
                 </div>
 
-                <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-lg flex items-center gap-3">
-                     <MessageCircle className="w-4 h-4 text-emerald-500" />
-                     <p className="text-sm text-emerald-500">Estes arquivos serão enviados automaticamente no e-mail de entrega do cliente após a compra</p>
-                  </div>
-
-                  <div 
-                    className={`border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center gap-4 transition-colors cursor-pointer group ${
-                      showErrors && deliveryFiles.length === 0 
-                        ? 'border-red-500/50 bg-red-500/5' 
-                        : 'border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/60'
-                    }`}
-                    onClick={() => document.getElementById('file-delivery-upload')?.click()}
-                  >
-                    <div className="p-4 bg-zinc-800/50 rounded-2xl group-hover:scale-110 transition-transform">
-                      <Plus className="w-8 h-8 text-zinc-500" />
+                <div className="space-y-6 animate-in fade-in duration-300">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="p-1.5 bg-zinc-800 rounded-lg">
+                        <Globe className="w-3.5 h-3.5 text-zinc-400" />
+                      </div>
+                      <label className="text-sm font-bold text-zinc-200">Link de Acesso (Opcional se houver arquivos)</label>
                     </div>
-                    <div className="text-center space-y-1">
-                      <p className="text-base font-bold text-zinc-300">Arraste um arquivo ou clique para selecionar</p>
-                      <p className="text-sm text-zinc-500">Tamanho máximo: 64MB • Limite: 20 arquivos</p>
-                      <p className="text-xs text-zinc-600">Tipos aceitos: PDF, DOC, DOCX, XLS, XLSX, imagens, vídeos, áudios, ZIP</p>
-                    </div>
-                    {showErrors && deliveryFiles.length === 0 && (
-                      <p className="text-xs text-red-500 font-medium">Selecione pelo menos um arquivo para continuar</p>
-                    )}
-                    <input 
-                      id="file-delivery-upload" 
-                      type="file" 
-                      multiple
-                      className="hidden" 
-                      onChange={(e) => {
-                        const files = Array.from(e.target.files || []);
-                        if (files.length + deliveryFiles.length > 20) {
-                          toast({ 
-                            title: "Limite excedido", 
-                            description: "Você só pode fazer upload de no máximo 20 arquivos.", 
-                            variant: "destructive" 
-                          });
-                          return;
-                        }
-                        setDeliveryFiles(prev => [...prev, ...files]);
-                        toast({ 
-                          title: "Arquivos selecionados", 
-                          description: `${files.length} arquivo(s) adicionado(s). Total: ${deliveryFiles.length + files.length}/20` 
-                        });
-                      }}
+                    <Input 
+                      className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${
+                        showErrors && newProduct.deliveryUrl && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim()) 
+                        ? 'border-red-500/50 focus-visible:ring-red-500' : ''
+                      }`} 
+                      placeholder="https://exemplo.com/acesso"
+                      value={newProduct.deliveryUrl}
+                      onChange={e => setNewProduct({...newProduct, deliveryUrl: e.target.value})}
                     />
+                    {showErrors && newProduct.deliveryUrl && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim()) && (
+                      <p className="text-[10px] text-red-500 font-medium ml-1">Insira um link válido com domínio (ex: google.com)</p>
+                    )}
+                    <p className="text-[11px] text-zinc-500 ml-1 font-medium text-purple-400/80">O cliente receberá este link automaticamente por e-mail.</p>
                   </div>
 
-                  {deliveryFiles.length > 0 && (
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 space-y-3 animate-in fade-in duration-300">
-                      <div className="flex items-center justify-between border-b border-zinc-800/50 pb-2">
-                        <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Arquivos adicionados ({deliveryFiles.length}/20)</p>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="h-7 text-[10px] text-red-400 hover:text-red-300 hover:bg-red-500/10"
-                          onClick={() => setDeliveryFiles([])}
-                        >
-                          Remover todos
-                        </Button>
-                      </div>
-                      <div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
-                        {deliveryFiles.map((file, idx) => (
-                          <div key={idx} className="flex items-center justify-between bg-black/20 p-2 rounded-lg group">
-                            <div className="flex items-center gap-2 overflow-hidden">
-                              <FileText className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                              <span className="text-xs text-zinc-300 truncate">{file.name}</span>
-                              <span className="text-[10px] text-zinc-600 shrink-0">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
-                            </div>
-                            <button 
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDeliveryFiles(prev => prev.filter((_, i) => i !== idx));
-                              }}
-                              className="opacity-0 group-hover:opacity-100 p-1 hover:bg-zinc-800 rounded transition-all"
-                            >
-                              <Plus className="w-3.5 h-3.5 text-zinc-500 rotate-45" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
+                  <div className="relative">
+                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                      <div className="w-full border-t border-zinc-800"></div>
                     </div>
-                  )}
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-[#18181b] px-2 text-zinc-500 font-bold">Ou envie arquivos</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div 
+                      className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center gap-4 transition-colors cursor-pointer group ${
+                        showErrors && !newProduct.deliveryUrl && deliveryFiles.length === 0 
+                          ? 'border-red-500/50 bg-red-500/5' 
+                          : 'border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/60'
+                      }`}
+                      onClick={() => document.getElementById('file-delivery-upload')?.click()}
+                    >
+                      <div className="p-4 bg-zinc-800/50 rounded-2xl group-hover:scale-110 transition-transform">
+                        <Plus className="w-8 h-8 text-zinc-500" />
+                      </div>
+                      <div className="text-center space-y-1">
+                        <p className="text-base font-bold text-zinc-300">Arraste arquivos ou clique para selecionar</p>
+                        <p className="text-sm text-zinc-500">Tamanho máximo: 64MB • Limite: 20 arquivos</p>
+                      </div>
+                      <input 
+                        id="file-delivery-upload" 
+                        type="file" 
+                        multiple
+                        className="hidden" 
+                        onChange={(e) => {
+                          const files = Array.from(e.target.files || []);
+                          if (files.length + deliveryFiles.length > 20) {
+                            toast({ title: "Limite excedido", variant: "destructive" });
+                            return;
+                          }
+                          setDeliveryFiles(prev => [...prev, ...files]);
+                        }}
+                      />
+                    </div>
+
+                    {deliveryFiles.length > 0 && (
+                      <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 space-y-3">
+                        <div className="flex items-center justify-between border-b border-zinc-800/50 pb-2">
+                          <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Arquivos ({deliveryFiles.length}/20)</p>
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="h-7 text-[10px] text-red-400 hover:bg-red-500/10"
+                            onClick={() => setDeliveryFiles([])}
+                          >
+                            Remover todos
+                          </Button>
+                        </div>
+                        <div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
+                          {deliveryFiles.map((file, idx) => (
+                            <div key={idx} className="flex items-center justify-between bg-black/20 p-2 rounded-lg">
+                              <span className="text-xs text-zinc-300 truncate">{file.name}</span>
+                              <button onClick={() => setDeliveryFiles(prev => prev.filter((_, i) => i !== idx))}>
+                                <Plus className="w-3.5 h-3.5 text-zinc-500 rotate-45" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}            <div className="flex items-center gap-3 pt-6 mt-6">
