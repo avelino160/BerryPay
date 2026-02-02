@@ -96,12 +96,68 @@ export default function PublicCheckout() {
     }
   }, [settings, sdkLoaded]);
 
+  const [formData, setFormData] = useState({
+    email: "",
+    confirmEmail: "",
+    name: "",
+    surname: "",
+    cpf: "",
+    cnpj: "",
+    phone: "",
+    zip: "",
+    street: "",
+    number: ""
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const validateForm = () => {
+    const newErrors: Record<string, string> = {};
+    if (!formData.email) newErrors.email = "E-mail é obrigatório";
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "E-mail inválido";
+    
+    if (!formData.confirmEmail) newErrors.confirmEmail = "Confirmação de e-mail é obrigatória";
+    else if (formData.email !== formData.confirmEmail) newErrors.confirmEmail = "Os e-mails não coincidem";
+
+    if (!formData.name) newErrors.name = config.showSurname ? "Nome é obrigatório" : "Nome completo é obrigatório";
+    
+    if (config.showSurname && !formData.surname) newErrors.surname = "Sobrenome é obrigatório";
+    if (config.showCpf && !formData.cpf) newErrors.cpf = "CPF é obrigatório";
+    if (config.showCnpj && !formData.cnpj) newErrors.cnpj = "CNPJ é obrigatório";
+    if (config.showPhone && !formData.phone) newErrors.phone = "Telefone é obrigatório";
+    
+    if (config.showAddress) {
+      if (!formData.zip) newErrors.zip = "CEP é obrigatório";
+      if (!formData.street) newErrors.street = "Rua é obrigatória";
+      if (!formData.number) newErrors.number = "Número é obrigatório";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors(prev => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
   useEffect(() => {
     if (sdkLoaded && data && window.paypal) {
       const container = document.getElementById("paypal-button-container");
       if (container) container.innerHTML = '';
       
       window.paypal.Buttons({
+        onClick: (data: any, actions: any) => {
+          if (!validateForm()) {
+            return actions.reject();
+          }
+          return actions.resolve();
+        },
         createOrder: () => {
           return fetch("/api/paypal/create-order", {
             method: "POST",
@@ -109,6 +165,7 @@ export default function PublicCheckout() {
             body: JSON.stringify({
               checkoutId: data.checkout.id,
               productId: data.product.id,
+              customerData: formData
             }),
           })
             .then((res) => res.json())
@@ -271,66 +328,74 @@ export default function PublicCheckout() {
                 <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>E-mail para receber o produto</label>
                 <input 
                   type="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
                   placeholder="Digite o e-mail que receberá a compra"
-                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className={`w-full h-11 px-3 rounded-md border ${errors.email ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-email"
                 />
+                {errors.email && <span className="text-[10px] text-red-500">{errors.email}</span>}
               </div>
               <div className="space-y-1">
                 <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Confirme seu e-mail</label>
                 <input 
                   type="email"
+                  value={formData.confirmEmail}
+                  onChange={(e) => handleInputChange("confirmEmail", e.target.value)}
                   placeholder="Digite seu e-mail novamente"
-                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className={`w-full h-11 px-3 rounded-md border ${errors.confirmEmail ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-confirm-email"
                 />
+                {errors.confirmEmail && <span className="text-[10px] text-red-500">{errors.confirmEmail}</span>}
               </div>
               <div className="space-y-1">
                 <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{config.showSurname ? "Nome" : "Nome completo"}</label>
                 <input 
                   type="text"
+                  value={formData.name}
+                  onChange={(e) => handleInputChange("name", e.target.value)}
                   placeholder={config.showSurname ? "Seu primeiro nome" : "Digite seu nome completo"}
-                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className={`w-full h-11 px-3 rounded-md border ${errors.name ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-name"
                 />
+                {errors.name && <span className="text-[10px] text-red-500">{errors.name}</span>}
               </div>
               {config.showSurname && (
                 <div className="space-y-1">
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Sobrenome</label>
                   <input 
                     type="text"
+                    value={formData.surname}
+                    onChange={(e) => handleInputChange("surname", e.target.value)}
                     placeholder="Seu sobrenome"
-                    className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                    className={`w-full h-11 px-3 rounded-md border ${errors.surname ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
                       color: config.textColor,
                       // @ts-ignore
                       '--tw-ring-color': config.primaryColor,
-                      borderColor: '#d1d5db'
                     } as React.CSSProperties}
                     data-testid="input-surname"
                   />
+                  {errors.surname && <span className="text-[10px] text-red-500">{errors.surname}</span>}
                 </div>
               )}
               {config.showCpf && (
@@ -338,17 +403,19 @@ export default function PublicCheckout() {
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CPF</label>
                   <input 
                     type="text"
+                    value={formData.cpf}
+                    onChange={(e) => handleInputChange("cpf", e.target.value)}
                     placeholder="000.000.000-00"
-                    className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                    className={`w-full h-11 px-3 rounded-md border ${errors.cpf ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
                       color: config.textColor,
                       // @ts-ignore
                       '--tw-ring-color': config.primaryColor,
-                      borderColor: '#d1d5db'
                     } as React.CSSProperties}
                     data-testid="input-cpf"
                   />
+                  {errors.cpf && <span className="text-[10px] text-red-500">{errors.cpf}</span>}
                 </div>
               )}
               {config.showCnpj && (
@@ -356,17 +423,19 @@ export default function PublicCheckout() {
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CNPJ</label>
                   <input 
                     type="text"
+                    value={formData.cnpj}
+                    onChange={(e) => handleInputChange("cnpj", e.target.value)}
                     placeholder="00.000.000/0000-00"
-                    className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                    className={`w-full h-11 px-3 rounded-md border ${errors.cnpj ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
                       color: config.textColor,
                       // @ts-ignore
                       '--tw-ring-color': config.primaryColor,
-                      borderColor: '#d1d5db'
                     } as React.CSSProperties}
                     data-testid="input-cnpj"
                   />
+                  {errors.cnpj && <span className="text-[10px] text-red-500">{errors.cnpj}</span>}
                 </div>
               )}
               {config.showPhone && (
@@ -375,12 +444,14 @@ export default function PublicCheckout() {
                   <PhoneInput
                     country={'br'}
                     enableSearch={true}
+                    value={formData.phone}
+                    onChange={(val) => handleInputChange("phone", val)}
                     inputStyle={{
                       width: '100%',
                       height: '44px',
                       backgroundColor: config.backgroundColor,
                       color: config.textColor,
-                      borderColor: '#d1d5db',
+                      borderColor: errors.phone ? '#ef4444' : '#d1d5db',
                       fontSize: '14px'
                     }}
                     containerStyle={{
@@ -388,7 +459,7 @@ export default function PublicCheckout() {
                     }}
                     buttonStyle={{
                       backgroundColor: config.backgroundColor,
-                      borderColor: '#d1d5db'
+                      borderColor: errors.phone ? '#ef4444' : '#d1d5db'
                     }}
                     dropdownStyle={{
                       backgroundColor: '#ffffff',
@@ -396,6 +467,7 @@ export default function PublicCheckout() {
                     }}
                     placeholder="(00) 00000-0000"
                   />
+                  {errors.phone && <span className="text-[10px] text-red-500">{errors.phone}</span>}
                 </div>
               )}
               {config.showAddress && (
@@ -404,50 +476,56 @@ export default function PublicCheckout() {
                     <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CEP</label>
                     <input 
                       type="text"
+                      value={formData.zip}
+                      onChange={(e) => handleInputChange("zip", e.target.value)}
                       placeholder="00000-000"
-                      className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                      className={`w-full h-11 px-3 rounded-md border ${errors.zip ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                       style={{ 
                         backgroundColor: config.backgroundColor, 
                         color: config.textColor,
                         // @ts-ignore
                         '--tw-ring-color': config.primaryColor,
-                        borderColor: '#d1d5db'
                       } as React.CSSProperties}
                       data-testid="input-zip"
                     />
+                    {errors.zip && <span className="text-[10px] text-red-500">{errors.zip}</span>}
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div className="col-span-2 space-y-1">
                       <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Rua / Logradouro</label>
                       <input 
                         type="text"
+                        value={formData.street}
+                        onChange={(e) => handleInputChange("street", e.target.value)}
                         placeholder="Nome da rua"
-                        className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        className={`w-full h-11 px-3 rounded-md border ${errors.street ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                         style={{ 
                           backgroundColor: config.backgroundColor, 
                           color: config.textColor,
                           // @ts-ignore
                           '--tw-ring-color': config.primaryColor,
-                          borderColor: '#d1d5db'
                         } as React.CSSProperties}
                         data-testid="input-street"
                       />
+                      {errors.street && <span className="text-[10px] text-red-500">{errors.street}</span>}
                     </div>
                     <div className="space-y-1">
                       <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Nº</label>
                       <input 
                         type="text"
+                        value={formData.number}
+                        onChange={(e) => handleInputChange("number", e.target.value)}
                         placeholder="123"
-                        className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        className={`w-full h-11 px-3 rounded-md border ${errors.number ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                         style={{ 
                           backgroundColor: config.backgroundColor, 
                           color: config.textColor,
                           // @ts-ignore
                           '--tw-ring-color': config.primaryColor,
-                          borderColor: '#d1d5db'
                         } as React.CSSProperties}
                         data-testid="input-number"
                       />
+                      {errors.number && <span className="text-[10px] text-red-500">{errors.number}</span>}
                     </div>
                   </div>
                 </>
