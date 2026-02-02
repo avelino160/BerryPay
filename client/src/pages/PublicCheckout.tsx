@@ -363,44 +363,51 @@ export default function PublicCheckout() {
                   <Star className="w-4 h-4" style={{ fill: config.primaryColor, color: config.primaryColor }} />
                   <span className="font-bold text-sm" style={{ color: config.textColor }}>Ofertas exclusivas para você:</span>
                 </div>
-                {orderBumpProductsData.map(p => (
-                  <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.backgroundColor }}>
-                    <div className="flex items-start gap-3 p-3">
-                      {p.imageUrl ? (
-                        <img src={p.imageUrl} alt="" className="w-14 h-14 object-cover rounded bg-gray-900" />
-                      ) : (
-                        <div className="w-14 h-14 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-sm">
-                          {p.name.charAt(0)}
-                        </div>
-                      )}
-                      <div className="flex-1">
-                        <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{p.name}</h4>
-                        <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
-                        <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
-                          + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
+                {orderBumpProductsData.map(p => {
+                  const isSelected = orderBumpSelected.includes(p.id);
+                  const toggleSelection = () => {
+                    if (isSelected) {
+                      setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id));
+                    } else {
+                      setOrderBumpSelected([...orderBumpSelected, p.id]);
+                    }
+                  };
+                  return (
+                    <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.backgroundColor }}>
+                      <div className="flex items-start gap-3 p-3">
+                        {p.imageUrl ? (
+                          <img src={p.imageUrl} alt="" className="w-14 h-14 object-cover rounded bg-gray-900" />
+                        ) : (
+                          <div className="w-14 h-14 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-sm">
+                            {p.name.charAt(0)}
+                          </div>
+                        )}
+                        <div className="flex-1">
+                          <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{p.name}</h4>
+                          <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
+                          <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
+                            + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
+                          </div>
                         </div>
                       </div>
+                      <div 
+                        className="flex items-center gap-2 p-3 cursor-pointer" 
+                        style={{ backgroundColor: config.primaryColor, borderTop: `1px solid ${config.primaryColor}30` }}
+                        onClick={toggleSelection}
+                        data-testid={`order-bump-toggle-${p.id}`}
+                      >
+                        <Checkbox 
+                          id={`order-bump-checkbox-${p.id}`}
+                          checked={isSelected} 
+                          onCheckedChange={() => toggleSelection()}
+                          className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black"
+                          data-testid={`checkbox-order-bump-${p.id}`} 
+                        />
+                        <span className="text-sm font-bold text-white">Quero comprar também!</span>
+                      </div>
                     </div>
-                    <label 
-                      className="flex items-center gap-2 p-3 cursor-pointer" 
-                      style={{ backgroundColor: config.primaryColor, borderTop: `1px solid ${config.primaryColor}30` }}
-                    >
-                      <Checkbox 
-                        checked={orderBumpSelected.includes(p.id)} 
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            setOrderBumpSelected([...orderBumpSelected, p.id]);
-                          } else {
-                            setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id));
-                          }
-                        }}
-                        className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black"
-                        data-testid={`checkbox-order-bump-${p.id}`} 
-                      />
-                      <span className="text-sm font-bold text-white">Quero comprar também!</span>
-                    </label>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
 
