@@ -952,20 +952,25 @@ export default function CheckoutEditor() {
                     {config.showPhone && (
                       <div className="space-y-1">
                         <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Celular</label>
-                        <input 
-                          type="tel"
-                          placeholder="(00) 00000-0000"
-                          className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
-                          style={{ 
-                            backgroundColor: config.backgroundColor, 
-                            color: config.textColor,
-                            // @ts-ignore
-                            '--tw-ring-color': config.primaryColor,
-                            borderColor: '#d1d5db'
-                          } as React.CSSProperties}
-                          data-testid="input-phone"
-                          required
-                        />
+                        <div className="flex gap-2">
+                          <div className="w-[80px] h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm bg-zinc-100 opacity-50">
+                            +55
+                          </div>
+                          <input 
+                            type="tel"
+                            placeholder="(00) 00000-0000"
+                            className="flex-1 h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                            style={{ 
+                              backgroundColor: config.backgroundColor, 
+                              color: config.textColor,
+                              // @ts-ignore
+                              '--tw-ring-color': config.primaryColor,
+                              borderColor: '#d1d5db'
+                            } as React.CSSProperties}
+                            data-testid="input-phone"
+                            required
+                          />
+                        </div>
                       </div>
                     )}
                     {config.showAddress && (

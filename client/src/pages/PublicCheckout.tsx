@@ -371,43 +371,16 @@ export default function PublicCheckout() {
                 <div className="space-y-1">
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Número de Telefone</label>
                   <div className="flex gap-2">
-                    <Select defaultValue="BR">
-                      <SelectTrigger className="w-[100px] h-11 border-gray-300 text-xs font-medium focus:ring-1" style={{ backgroundColor: config.backgroundColor, color: config.textColor, '--tw-ring-color': config.primaryColor, borderColor: '#d1d5db' } as React.CSSProperties}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent style={{ backgroundColor: config.highlightColor }}>
-                        <SelectItem value="BR">
-                          <div className="flex items-center gap-2">
-                            <span>+55</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="US">
-                          <div className="flex items-center gap-2">
-                            <span>+1</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="PT">
-                          <div className="flex items-center gap-2">
-                            <span>+351</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="AR">
-                          <div className="flex items-center gap-2">
-                            <span>+54</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="ES">
-                          <div className="flex items-center gap-2">
-                            <span>+34</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="UK">
-                          <div className="flex items-center gap-2">
-                            <span>+44</span>
-                          </div>
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <div 
+                      className="w-[80px] h-11 px-3 rounded-md border border-gray-300 flex items-center justify-center text-sm font-medium"
+                      style={{ 
+                        backgroundColor: config.backgroundColor, 
+                        color: config.textColor,
+                        borderColor: '#d1d5db'
+                      }}
+                    >
+                      +55
+                    </div>
                     <input 
                       type="tel"
                       placeholder="(00) 00000-0000"
