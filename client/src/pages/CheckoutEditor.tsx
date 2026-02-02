@@ -838,13 +838,13 @@ export default function CheckoutEditor() {
                       <input 
                         type="email"
                         placeholder="Digite o e-mail para receber sua compra"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
                           color: config.textColor,
                           // @ts-ignore
                           '--tw-ring-color': config.primaryColor,
-                          borderColor: 'var(--tw-ring-color)'
+                          borderColor: 'black'
                         } as React.CSSProperties}
                         data-testid="input-email"
                       />
@@ -854,13 +854,13 @@ export default function CheckoutEditor() {
                       <input 
                         type="email"
                         placeholder="Digite seu e-mail novamente"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
                           color: config.textColor,
                           // @ts-ignore
                           '--tw-ring-color': config.primaryColor,
-                          borderColor: 'var(--tw-ring-color)'
+                          borderColor: 'black'
                         } as React.CSSProperties}
                         data-testid="input-confirm-email"
                       />
@@ -870,13 +870,13 @@ export default function CheckoutEditor() {
                       <input 
                         type="text"
                         placeholder="Digite seu nome completo"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
                           color: config.textColor,
                           // @ts-ignore
                           '--tw-ring-color': config.primaryColor,
-                          borderColor: 'var(--tw-ring-color)'
+                          borderColor: 'black'
                         } as React.CSSProperties}
                         data-testid="input-fullname"
                         required
@@ -888,13 +888,13 @@ export default function CheckoutEditor() {
                         <input 
                           type="tel"
                           placeholder="(00) 00000-0000"
-                          className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                          className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                           style={{ 
                             backgroundColor: config.backgroundColor, 
                             color: config.textColor,
                             // @ts-ignore
                             '--tw-ring-color': config.primaryColor,
-                            borderColor: 'var(--tw-ring-color)'
+                            borderColor: 'black'
                           } as React.CSSProperties}
                           data-testid="input-phone"
                           required
