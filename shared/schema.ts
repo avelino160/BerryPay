@@ -70,6 +70,7 @@ export const checkouts = pgTable("checkouts", {
     showSurname: false,
     showCnpj: false,
     showAddress: false,
+    checkoutLanguage: "pt",
   }),
 });
 
@@ -107,6 +108,7 @@ export type CheckoutConfig = {
   showSurname: boolean;
   showCnpj: boolean;
   showAddress: boolean;
+  checkoutLanguage: CheckoutLanguage;
 };
 
 export const settings = pgTable("settings", {
@@ -117,7 +119,6 @@ export const settings = pgTable("settings", {
   facebookPixelId: text("facebook_pixel_id"),
   utmfyToken: text("utmfy_token"),
   environment: text("environment").default("sandbox"), // sandbox or production
-  checkoutLanguage: text("checkout_language").default("pt"), // pt, en, es
 });
 
 export type CheckoutLanguage = "pt" | "en" | "es";

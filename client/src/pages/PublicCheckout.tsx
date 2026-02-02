@@ -71,7 +71,7 @@ export default function PublicCheckout() {
   const config: CheckoutConfig = data?.checkout?.config || defaultConfig;
   const [timerSeconds, setTimerSeconds] = useState(config.timerMinutes * 60);
 
-  const language: CheckoutLanguage = (settings?.checkoutLanguage as CheckoutLanguage) || "pt";
+  const language: CheckoutLanguage = (config?.checkoutLanguage as CheckoutLanguage) || (settings?.checkoutLanguage as CheckoutLanguage) || "pt";
   const t = useMemo(() => getTranslations(language), [language]);
 
   useEffect(() => {

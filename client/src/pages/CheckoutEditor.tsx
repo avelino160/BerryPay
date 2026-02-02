@@ -49,6 +49,7 @@ const defaultConfig: CheckoutConfig = {
   showSurname: false,
   showCnpj: false,
   showAddress: false,
+  checkoutLanguage: "pt",
 };
 
 import { timerIcon } from "@/lib/assets";
@@ -311,6 +312,22 @@ export default function CheckoutEditor() {
             <div className="space-y-2">
               <Label className="text-xs text-zinc-400 font-bold uppercase">Opções de Exibição</Label>
               <div className="flex flex-col gap-2">
+                <div className="space-y-2 mb-2">
+                  <Label className="text-xs text-zinc-400">Idioma do Checkout</Label>
+                  <Select 
+                    value={config.checkoutLanguage || "pt"} 
+                    onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                  >
+                    <SelectTrigger className="bg-zinc-900/50 border-zinc-800 h-9 text-sm" data-testid="select-checkout-language">
+                      <SelectValue placeholder="Selecione um idioma" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-zinc-900 border-zinc-800">
+                      <SelectItem value="pt">Português</SelectItem>
+                      <SelectItem value="en">English</SelectItem>
+                      <SelectItem value="es">Español</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
                     id="showTimer"
