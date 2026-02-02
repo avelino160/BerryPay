@@ -535,8 +535,7 @@ export default function CheckoutEditor() {
             )}
 
             <Button 
-              className="w-full h-10 font-bold mt-4"
-              style={{ backgroundColor: config.primaryColor }}
+              className="w-full h-10 font-bold mt-4 border-0 shadow-none hover:shadow-none bg-[#a855f7] hover:bg-[#9333ea] text-white"
               onClick={handleSave}
               disabled={createMutation.isPending || updateMutation.isPending}
               data-testid="button-save"
@@ -785,7 +784,7 @@ export default function CheckoutEditor() {
           <Button 
             variant="ghost" 
             size="icon" 
-            className={`h-8 w-8 ${device === 'desktop' ? 'bg-zinc-800 text-green-500' : 'text-zinc-500'}`}
+            className={`h-8 w-8 ${device === 'desktop' ? 'bg-zinc-800 text-[#a855f7]' : 'text-zinc-500'}`}
             onClick={() => setDevice('desktop')}
             data-testid="button-desktop"
           >
@@ -794,7 +793,7 @@ export default function CheckoutEditor() {
           <Button 
             variant="ghost" 
             size="icon" 
-            className={`h-8 w-8 ${device === 'mobile' ? 'bg-zinc-800 text-green-500' : 'text-zinc-500'}`}
+            className={`h-8 w-8 ${device === 'mobile' ? 'bg-zinc-800 text-[#a855f7]' : 'text-zinc-500'}`}
             onClick={() => setDevice('mobile')}
             data-testid="button-mobile"
           >
