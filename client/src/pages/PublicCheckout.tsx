@@ -399,8 +399,11 @@ export default function PublicCheckout() {
                         <Checkbox 
                           id={`order-bump-checkbox-${p.id}`}
                           checked={isSelected} 
-                          onCheckedChange={() => toggleSelection()}
-                          className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black"
+                          onCheckedChange={(e) => {
+                            e.stopPropagation?.();
+                          }}
+                          onClick={(e) => e.stopPropagation()}
+                          className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black pointer-events-none"
                           data-testid={`checkbox-order-bump-${p.id}`} 
                         />
                         <span className="text-sm font-bold text-white">Quero comprar também!</span>
