@@ -987,7 +987,7 @@ export default function CheckoutEditor() {
 
                   <div className={device === 'mobile' ? 'space-y-3' : 'space-y-3'}>
                     {(config.testimonials || []).map((t) => (
-                      <div key={t.id} className="rounded-xl border border-gray-200 p-6 shadow-sm" style={{ backgroundColor: config.highlightColor }}>
+                      <div key={t.id} className="rounded-xl border border-gray-200 p-6 shadow-sm" style={{ backgroundColor: config.backgroundColor }}>
                         <div className="flex flex-col items-center text-center">
                           <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow-md" style={{ backgroundColor: config.backgroundColor }}>
                             {t.imageUrl ? (
