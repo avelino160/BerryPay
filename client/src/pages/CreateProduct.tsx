@@ -72,7 +72,7 @@ export default function CreateProduct() {
 
   const isStepValid = () => {
     if (step === 1) {
-      return newProduct.name.trim() !== "" && newProduct.price.trim() !== "";
+      return newProduct.name.trim() !== "" && newProduct.price.trim() !== "" && newProduct.description.trim() !== "";
     }
     if (step === 2) {
       // If "noEmailDelivery" is NOT checked, we require a delivery URL
@@ -86,8 +86,8 @@ export default function CreateProduct() {
   const handleNext = () => {
     if (!isStepValid()) {
       toast({
-        title: "Atenção",
-        description: "Preencha as informações obrigatórias para continuar.",
+        title: "Campos obrigatórios",
+        description: "Preencha o nome, descrição e preço do produto para continuar.",
         variant: "destructive"
       });
       return;
