@@ -57,6 +57,7 @@ export const checkouts = pgTable("checkouts", {
     ],
     upsellProducts: [],
     orderBumpProducts: [],
+    orderBumpDescriptions: {},
     payButtonText: "Buy now",
     footerText: "BerryPay © 2026. Todos os direitos reservados.",
     primaryColor: "#22a559",
@@ -94,6 +95,7 @@ export type CheckoutConfig = {
   }[];
   upsellProducts: number[];
   orderBumpProducts: number[];
+  orderBumpDescriptions?: Record<number, string>;
   payButtonText: string;
   footerText: string;
   primaryColor: string;
