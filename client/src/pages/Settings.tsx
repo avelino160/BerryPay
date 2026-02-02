@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, Save, CreditCard, User, BarChart3, Wallet, Shield, Bell, History } from "lucide-react";
+import { Loader2, Save, CreditCard, User, BarChart3, Wallet, Shield, Bell, History, Settings as SettingsIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { cn } from "@/lib/utils";
@@ -263,7 +263,7 @@ export default function Settings() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[9px] font-bold border border-emerald-500/20">ATIVO</span>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-500"><Settings className="w-3.5 h-3.5" /></Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-500"><SettingsIcon className="w-3.5 h-3.5" /></Button>
                     </div>
                   </div>
                 ))}
