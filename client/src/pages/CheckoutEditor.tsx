@@ -1046,9 +1046,9 @@ export default function CheckoutEditor() {
                         <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
                           <div className="flex items-start gap-3 p-3">
                             {p.imageUrl ? (
-                              <img src={p.imageUrl} alt="" className="w-18 h-18 object-cover rounded bg-gray-900" />
+                              <img src={p.imageUrl} alt="" className="w-20 h-20 object-cover rounded bg-gray-900" />
                             ) : (
-                              <div className="w-18 h-18 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-base">
+                              <div className="w-20 h-20 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-lg">
                                 {p.name.charAt(0)}
                               </div>
                             )}
