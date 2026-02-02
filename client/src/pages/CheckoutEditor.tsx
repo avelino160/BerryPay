@@ -237,6 +237,19 @@ export default function CheckoutEditor() {
   const upsellProducts = products?.filter(p => config.upsellProducts.includes(p.id)) || [];
   const orderBumpProducts = products?.filter(p => config.orderBumpProducts.includes(p.id)) || [];
 
+  const toggleUpsell = (id: number) => {
+    const current = config.upsellProducts || [];
+    if (current.includes(id)) {
+      setConfig({ ...config, upsellProducts: current.filter(x => x !== id) });
+    } else {
+      if (current.length >= 10) {
+        toast({ title: "Limite atingido", description: "Você pode selecionar no máximo 10 produtos de upsell", variant: "destructive" });
+        return;
+      }
+      setConfig({ ...config, upsellProducts: [...current, id] });
+    }
+  };
+
   const toggleOrderBump = (id: number) => {
     const current = config.orderBumpProducts || [];
     if (current.includes(id)) {
