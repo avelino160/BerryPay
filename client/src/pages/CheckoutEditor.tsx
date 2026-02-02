@@ -879,46 +879,54 @@ export default function CheckoutEditor() {
                     )}
                   </div>
 
-                  {orderBumpProductData && (
-                    <div className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
+                  {orderBumpProducts.length > 0 && (
+                    <div className="p-4 space-y-4">
+                      <div className="flex items-center gap-2">
                         <Star className="w-4 h-4" style={{ fill: config.primaryColor, color: config.primaryColor }} />
-                        <span className="font-bold text-sm" style={{ color: config.textColor }}>Você também pode gostar de:</span>
+                        <span className="font-bold text-sm" style={{ color: config.textColor }}>Ofertas exclusivas para você:</span>
                       </div>
-                      <div className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
-                        <div className="flex items-start gap-3 p-3">
-                          {orderBumpProductData.imageUrl ? (
-                            <img src={orderBumpProductData.imageUrl} alt="" className="w-14 h-14 object-cover rounded bg-gray-900" />
-                          ) : (
-                            <div className="w-14 h-14 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-sm">
-                              {orderBumpProductData.name.charAt(0)}
-                            </div>
-                          )}
-                          <div className="flex-1">
-                            <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{orderBumpProductData.name}</h4>
-                            <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{orderBumpProductData.description || 'Produto adicional'}</p>
-                            <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
-                              + R$ {(orderBumpProductData.price / 100).toFixed(2).replace('.', ',')}
+                      {orderBumpProducts.map(p => (
+                        <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
+                          <div className="flex items-start gap-3 p-3">
+                            {p.imageUrl ? (
+                              <img src={p.imageUrl} alt="" className="w-14 h-14 object-cover rounded bg-gray-900" />
+                            ) : (
+                              <div className="w-14 h-14 bg-gray-900 rounded flex items-center justify-center text-white font-bold text-sm">
+                                {p.name.charAt(0)}
+                              </div>
+                            )}
+                            <div className="flex-1">
+                              <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{p.name}</h4>
+                              <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
+                              <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
+                                + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                        <label 
-                          className="flex items-center gap-2 p-3 cursor-pointer" 
-                          style={{ backgroundColor: getSoftBackgroundColor(config.primaryColor), borderTop: `1px solid ${config.primaryColor}30` }}
-                        >
+                          <label 
+                            className="flex items-center gap-2 p-3 cursor-pointer" 
+                            style={{ backgroundColor: getSoftBackgroundColor(config.primaryColor), borderTop: `1px solid ${config.primaryColor}30` }}
+                          >
                             <Checkbox 
-                              checked={orderBumpSelected} 
-                              onCheckedChange={(checked) => setOrderBumpSelected(!!checked)}
+                              checked={orderBumpSelected.includes(p.id)} 
+                              onCheckedChange={(checked) => {
+                                if (checked) {
+                                  setOrderBumpSelected([...orderBumpSelected, p.id]);
+                                } else {
+                                  setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id));
+                                }
+                              }}
                               className="data-[state=checked]:bg-[var(--primary-color)] data-[state=checked]:border-[var(--primary-color)]"
                               style={{ 
                                 "--primary-color": config.primaryColor,
                                 borderColor: config.primaryColor
                               } as React.CSSProperties}
-                              data-testid="checkbox-order-bump-preview" 
+                              data-testid={`checkbox-order-bump-preview-${p.id}`} 
                             />
                             <span className="text-sm font-medium" style={{ color: "#000000" }}>Quero comprar também!</span>
                           </label>
-                      </div>
+                        </div>
+                      ))}
                     </div>
                   )}
 
@@ -962,18 +970,20 @@ export default function CheckoutEditor() {
                           <span style={{ color: `${config.textColor}99` }}>{selectedProduct?.name || 'Produto Principal'}</span>
                           <span className="font-medium" style={{ color: config.textColor }}>{selectedProduct ? (selectedProduct.price / 100).toFixed(2).replace('.', ',') : '0,00'} US$</span>
                         </div>
-                        {orderBumpSelected && orderBumpProductData && (
-                          <div className="flex justify-between items-center text-xs mb-2">
-                            <span style={{ color: `${config.textColor}99` }}>{orderBumpProductData.name}</span>
-                            <span className="font-medium" style={{ color: config.textColor }}>{(orderBumpProductData.price / 100).toFixed(2).replace('.', ',')} US$</span>
+                        {orderBumpSelected.length > 0 && orderBumpProducts.map(p => (
+                          <div key={p.id} className="flex justify-between items-center text-xs mb-2">
+                            <span style={{ color: `${config.textColor}99` }}>{p.name}</span>
+                            <span className="font-medium" style={{ color: config.textColor }}>{(p.price / 100).toFixed(2).replace('.', ',')} US$</span>
                           </div>
-                        )}
+                        ))}
                         <div className="flex justify-between items-center pt-2 border-t border-gray-100">
                           <span className="font-bold text-xs" style={{ color: config.textColor }}>Total</span>
                           <span className="font-bold text-lg" style={{ color: config.primaryColor }}>
                             {(() => {
                               const productPrice = selectedProduct?.price || 0;
-                              const bumpPrice = orderBumpSelected && orderBumpProductData ? orderBumpProductData.price : 0;
+                              const bumpPrice = orderBumpProducts
+                                .filter(p => orderBumpSelected.includes(p.id))
+                                .reduce((sum, p) => sum + p.price, 0);
                               return ((productPrice + bumpPrice) / 100).toFixed(2).replace('.', ',');
                             })()} US$
                           </span>
