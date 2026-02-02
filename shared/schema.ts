@@ -56,7 +56,7 @@ export const checkouts = pgTable("checkouts", {
       }
     ],
     upsellProducts: z.array(z.number()).max(10, "No máximo 10 produtos de upsell são permitidos"),
-    orderBumpProduct: z.number().nullable(),
+    orderBumpProducts: z.array(z.number()).max(10, "No máximo 10 order bumps são permitidos"),
     payButtonText: z.string(),
     footerText: z.string(),
     primaryColor: z.string(),
@@ -90,7 +90,7 @@ export type CheckoutConfig = {
     text: string;
   }[];
   upsellProducts: number[];
-  orderBumpProduct: number | null;
+  orderBumpProducts: number[];
   payButtonText: string;
   footerText: string;
   primaryColor: string;

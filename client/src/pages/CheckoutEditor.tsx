@@ -33,7 +33,7 @@ const defaultConfig: CheckoutConfig = {
   approvedText: "Approved content",
   testimonials: [],
   upsellProducts: [],
-  orderBumpProduct: null,
+  orderBumpProducts: [],
   payButtonText: "Buy now",
   footerText: "BerryPay © 2026. Todos os direitos reservados.",
   primaryColor: "#22a559",
@@ -235,18 +235,18 @@ export default function CheckoutEditor() {
 
   const selectedProduct = products?.find(p => p.id.toString() === productId);
   const upsellProducts = products?.filter(p => config.upsellProducts.includes(p.id)) || [];
-  const orderBumpProductData = products?.find(p => p.id === config.orderBumpProduct);
+  const orderBumpProducts = products?.filter(p => config.orderBumpProducts.includes(p.id)) || [];
 
-  const toggleUpsell = (id: number) => {
-    const current = config.upsellProducts || [];
+  const toggleOrderBump = (id: number) => {
+    const current = config.orderBumpProducts || [];
     if (current.includes(id)) {
-      setConfig({ ...config, upsellProducts: current.filter(x => x !== id) });
+      setConfig({ ...config, orderBumpProducts: current.filter(x => x !== id) });
     } else {
-      // Limit to only 1 upsell product
-      setConfig({ ...config, upsellProducts: [id] });
-      if (current.length > 0) {
-        toast({ title: "Upsell atualizado", description: "O produto de upsell anterior foi substituído." });
+      if (current.length >= 10) {
+        toast({ title: "Limite atingido", description: "Você pode selecionar no máximo 10 order bumps", variant: "destructive" });
+        return;
       }
+      setConfig({ ...config, orderBumpProducts: [...current, id] });
     }
   };
 
@@ -442,20 +442,21 @@ export default function CheckoutEditor() {
 
             <div className="space-y-2">
               <Label className="text-xs text-zinc-400">Order Bump (Você também pode gostar):</Label>
-              <Select 
-                value={config.orderBumpProduct?.toString() || "none"} 
-                onValueChange={(val) => setConfig({...config, orderBumpProduct: val === "none" ? null : parseInt(val)})}
-              >
-                <SelectTrigger className="bg-zinc-900/50 border-zinc-800 h-9 text-sm" data-testid="select-order-bump">
-                  <SelectValue placeholder="Nenhum produto selecionado" />
-                </SelectTrigger>
-                <SelectContent className="bg-zinc-900 border-zinc-800">
-                  <SelectItem value="none">Nenhum</SelectItem>
-                  {products?.filter(p => p.id.toString() !== productId).map((p) => (
-                    <SelectItem key={p.id} value={p.id.toString()}>{p.name} - {(p.price / 100).toFixed(2).replace('.', ',')} US$</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="space-y-2 max-h-[200px] overflow-y-auto p-1">
+                {products?.filter(p => p.id.toString() !== productId).map(p => (
+                  <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                    <Checkbox 
+                      checked={config.orderBumpProducts.includes(p.id)}
+                      onCheckedChange={() => toggleOrderBump(p.id)}
+                      data-testid={`checkbox-order-bump-${p.id}`}
+                    />
+                    <div className="flex-1">
+                      <div className="text-sm font-medium text-white">{p.name}</div>
+                      <div className="text-xs text-zinc-500">{(p.price / 100).toFixed(2).replace('.', ',')} US$</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-2">
