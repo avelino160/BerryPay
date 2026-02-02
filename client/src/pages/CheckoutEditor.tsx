@@ -486,43 +486,21 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400 font-bold uppercase">Order Bump (Você também pode gostar):</Label>
-              <div className="space-y-2 max-h-[400px] overflow-y-auto p-1">
-                {products?.filter(p => p.id.toString() !== productId).map(p => {
-                  const isSelected = config.orderBumpProducts.includes(p.id);
-                  return (
-                    <div key={p.id} className="p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg space-y-3">
-                      <div className="flex items-center gap-3">
-                        <Checkbox 
-                          checked={isSelected}
-                          onCheckedChange={() => toggleOrderBump(p.id)}
-                          data-testid={`checkbox-order-bump-${p.id}`}
-                        />
-                        <div className="flex-1">
-                          <div className="text-sm font-medium text-white">{p.name}</div>
-                          <div className="text-xs text-zinc-500">{(p.price / 100).toFixed(2).replace('.', ',')} US$</div>
-                        </div>
-                      </div>
-                      
-                      {isSelected && (
-                        <div className="space-y-1.5 pl-7 animate-in fade-in slide-in-from-top-1">
-                          <Label className="text-[10px] text-zinc-500 uppercase tracking-tight">Mini Descrição</Label>
-                          <Input 
-                            value={config.orderBumpDescriptions?.[p.id] || ""}
-                            onChange={(e) => {
-                              const newDescriptions = { ...(config.orderBumpDescriptions || {}) };
-                              newDescriptions[p.id] = e.target.value;
-                              setConfig({ ...config, orderBumpDescriptions: newDescriptions });
-                            }}
-                            placeholder="Ex: Oferta especial de última hora..."
-                            className="bg-zinc-950 border-zinc-800 h-8 text-xs"
-                            data-testid={`input-order-bump-desc-${p.id}`}
-                          />
-                        </div>
-                      )}
+              <Label className="text-xs text-zinc-400">Order Bump (Você também pode gostar):</Label>
+              <div className="space-y-2 max-h-[200px] overflow-y-auto p-1">
+                {products?.filter(p => p.id.toString() !== productId).map(p => (
+                  <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                    <Checkbox 
+                      checked={config.orderBumpProducts.includes(p.id)}
+                      onCheckedChange={() => toggleOrderBump(p.id)}
+                      data-testid={`checkbox-order-bump-${p.id}`}
+                    />
+                    <div className="flex-1">
+                      <div className="text-sm font-medium text-white">{p.name}</div>
+                      <div className="text-xs text-zinc-500">{(p.price / 100).toFixed(2).replace('.', ',')} US$</div>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
               </div>
             </div>
 
