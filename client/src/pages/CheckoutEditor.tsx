@@ -502,9 +502,9 @@ export default function CheckoutEditor() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">Direitos Autorais do Rodapé</Label>
-              <div className="p-3 bg-zinc-900/30 border border-zinc-800 rounded-lg text-zinc-500 text-xs italic">
+            <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded-lg space-y-2 mt-4">
+              <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Direitos Autorais</Label>
+              <div className="text-zinc-500 text-xs italic">
                 BerryPay © 2026. Todos os direitos reservados.
               </div>
             </div>
