@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2, Star, Timer, CheckCircle2, Zap } from "lucide-react";
 import { Product, Checkout, CheckoutConfig } from "@shared/schema";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { SiPaypal } from "react-icons/si";
 
 declare global {
@@ -399,9 +399,7 @@ export default function PublicCheckout() {
                         <Checkbox 
                           id={`order-bump-checkbox-${p.id}`}
                           checked={isSelected} 
-                          onCheckedChange={(e) => {
-                            e.stopPropagation?.();
-                          }}
+                          onCheckedChange={() => {}}
                           onClick={(e) => e.stopPropagation()}
                           className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black pointer-events-none"
                           data-testid={`checkbox-order-bump-${p.id}`} 
@@ -415,43 +413,42 @@ export default function PublicCheckout() {
             )}
 
             <div className="p-4 space-y-3">
-                <div id="paypal-button-container" className="min-h-[50px]">
-                  {!sdkLoaded && (
-                    <div className="flex items-center justify-center py-4">
-                      <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
+              <div id="paypal-button-container" className="min-h-[50px]">
+                {!sdkLoaded && (
+                  <div className="flex items-center justify-center py-4">
+                    <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
+                  </div>
+                )}
+              </div>
+              <div className="pt-4">
+                <h3 className="font-medium text-sm mb-3" style={{ color: config.textColor }}>Resumo do pedido</h3>
+                <div className="flex justify-between items-center text-xs mb-2">
+                  <span style={{ color: `${config.textColor}99` }}>{product.name}</span>
+                  <span className="font-medium" style={{ color: config.textColor }}>{(product.price / 100).toFixed(2).replace('.', ',')} US$</span>
+                </div>
+                {orderBumpSelected.map(id => {
+                  const p = allProducts?.find(x => x.id === id);
+                  if (!p) return null;
+                  return (
+                    <div key={p.id} className="flex justify-between items-center text-xs mb-2">
+                      <span style={{ color: `${config.textColor}99` }}>{p.name}</span>
+                      <span className="font-medium" style={{ color: config.textColor }}>{(p.price / 100).toFixed(2).replace('.', ',')} US$</span>
                     </div>
-                  )}
+                  );
+                })}
+                <div className="flex justify-between items-center pt-2 border-t border-gray-100">
+                  <span className="font-bold text-xs" style={{ color: config.textColor }}>Total</span>
+                  <span className="font-bold text-lg" style={{ color: config.primaryColor }} data-testid="total-price">
+                    {(calculateTotal() / 100).toFixed(2).replace('.', ',')} US$
+                  </span>
                 </div>
-                <div className="pt-4">
-                  <h3 className="font-medium text-sm mb-3" style={{ color: config.textColor }}>Resumo do pedido</h3>
-                  <div className="flex justify-between items-center text-xs mb-2">
-                    <span style={{ color: `${config.textColor}99` }}>{product.name}</span>
-                    <span className="font-medium" style={{ color: config.textColor }}>{(product.price / 100).toFixed(2).replace('.', ',')} US$</span>
-                  </div>
-                  {orderBumpSelected.map(id => {
-                    const p = allProducts?.find(x => x.id === id);
-                    if (!p) return null;
-                    return (
-                      <div key={p.id} className="flex justify-between items-center text-xs mb-2">
-                        <span style={{ color: `${config.textColor}99` }}>{p.name}</span>
-                        <span className="font-medium" style={{ color: config.textColor }}>{(p.price / 100).toFixed(2).replace('.', ',')} US$</span>
-                      </div>
-                    );
-                  })}
-                  <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-                    <span className="font-bold text-xs" style={{ color: config.textColor }}>Total</span>
-                    <span className="font-bold text-lg" style={{ color: config.primaryColor }} data-testid="total-price">
-                      {(calculateTotal() / 100).toFixed(2).replace('.', ',')} US$
-                    </span>
-                  </div>
-                  <Button 
-                    className="w-full h-12 text-base font-bold mt-4"
-                    style={{ backgroundColor: config.primaryColor }}
-                    data-testid="button-buy-now"
-                  >
-                    {config.payButtonText}
-                  </Button>
-                </div>
+                <Button 
+                  className="w-full h-12 text-base font-bold mt-4"
+                  style={{ backgroundColor: config.primaryColor }}
+                  data-testid="button-buy-now"
+                >
+                  {config.payButtonText}
+                </Button>
               </div>
             </div>
           </div>
