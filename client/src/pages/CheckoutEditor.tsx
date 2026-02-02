@@ -970,7 +970,7 @@ export default function CheckoutEditor() {
                           <span style={{ color: `${config.textColor}99` }}>{selectedProduct?.name || 'Produto Principal'}</span>
                           <span className="font-medium" style={{ color: config.textColor }}>{selectedProduct ? (selectedProduct.price / 100).toFixed(2).replace('.', ',') : '0,00'} US$</span>
                         </div>
-                        {orderBumpSelected.length > 0 && orderBumpProducts.map(p => (
+                        {orderBumpProducts.filter(p => orderBumpSelected.includes(p.id)).map(p => (
                           <div key={p.id} className="flex justify-between items-center text-xs mb-2">
                             <span style={{ color: `${config.textColor}99` }}>{p.name}</span>
                             <span className="font-medium" style={{ color: config.textColor }}>{(p.price / 100).toFixed(2).replace('.', ',')} US$</span>
