@@ -838,8 +838,14 @@ export default function CheckoutEditor() {
                       <input 
                         type="email"
                         placeholder="Digite o e-mail para receber sua compra"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-gray-400"
-                        style={{ backgroundColor: config.backgroundColor, color: config.textColor }}
+                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        style={{ 
+                          backgroundColor: config.backgroundColor, 
+                          color: config.textColor,
+                          // @ts-ignore
+                          '--tw-ring-color': config.primaryColor,
+                          borderColor: 'var(--tw-ring-color)'
+                        } as React.CSSProperties}
                         data-testid="input-email"
                       />
                     </div>
@@ -848,8 +854,14 @@ export default function CheckoutEditor() {
                       <input 
                         type="email"
                         placeholder="Digite seu e-mail novamente"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-gray-400"
-                        style={{ backgroundColor: config.backgroundColor, color: config.textColor }}
+                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        style={{ 
+                          backgroundColor: config.backgroundColor, 
+                          color: config.textColor,
+                          // @ts-ignore
+                          '--tw-ring-color': config.primaryColor,
+                          borderColor: 'var(--tw-ring-color)'
+                        } as React.CSSProperties}
                         data-testid="input-confirm-email"
                       />
                     </div>
@@ -858,8 +870,14 @@ export default function CheckoutEditor() {
                       <input 
                         type="text"
                         placeholder="Digite seu nome completo"
-                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-gray-400"
-                        style={{ backgroundColor: config.backgroundColor, color: config.textColor }}
+                        className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                        style={{ 
+                          backgroundColor: config.backgroundColor, 
+                          color: config.textColor,
+                          // @ts-ignore
+                          '--tw-ring-color': config.primaryColor,
+                          borderColor: 'var(--tw-ring-color)'
+                        } as React.CSSProperties}
                         data-testid="input-fullname"
                         required
                       />
@@ -870,8 +888,14 @@ export default function CheckoutEditor() {
                         <input 
                           type="tel"
                           placeholder="(00) 00000-0000"
-                          className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-gray-400"
-                          style={{ backgroundColor: config.backgroundColor, color: config.textColor }}
+                          className="w-full h-11 px-3 rounded-md border border-gray-200 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                          style={{ 
+                            backgroundColor: config.backgroundColor, 
+                            color: config.textColor,
+                            // @ts-ignore
+                            '--tw-ring-color': config.primaryColor,
+                            borderColor: 'var(--tw-ring-color)'
+                          } as React.CSSProperties}
                           data-testid="input-phone"
                           required
                         />
@@ -963,7 +987,11 @@ export default function CheckoutEditor() {
                         </div>
                         <Button 
                           className="w-full h-12 text-base font-bold mt-4"
-                          style={{ backgroundColor: config.primaryColor }}
+                          style={{ 
+                            backgroundColor: config.primaryColor,
+                            // @ts-ignore
+                            '--tw-ring-color': config.primaryColor,
+                          } as React.CSSProperties}
                         >
                           {config.payButtonText}
                         </Button>
