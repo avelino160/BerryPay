@@ -1056,7 +1056,7 @@ export default function CheckoutEditor() {
                               <h4 className="text-[17px] font-medium" style={{ color: config.textColor }}>{p.name}</h4>
                               <p className="mt-0.5 line-clamp-1 text-[13px]" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
                               <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
-                                + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
+                                + {(p.price / 100).toFixed(2).replace('.', ',')} US$
                               </div>
                             </div>
                           </div>
