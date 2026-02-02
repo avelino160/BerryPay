@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2, Star, Timer, CheckCircle2, Zap } from "lucide-react";
-import { Product, Checkout, CheckoutConfig } from "@shared/schema";
-import { useState, useEffect } from "react";
+import { Product, Checkout, CheckoutConfig, CheckoutLanguage } from "@shared/schema";
+import { getTranslations } from "@shared/translations";
+import { useState, useEffect, useMemo } from "react";
 import { SiPaypal } from "react-icons/si";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
@@ -70,6 +71,9 @@ export default function PublicCheckout() {
   const config: CheckoutConfig = data?.checkout?.config || defaultConfig;
   const [timerSeconds, setTimerSeconds] = useState(config.timerMinutes * 60);
 
+  const language: CheckoutLanguage = (settings?.checkoutLanguage as CheckoutLanguage) || "pt";
+  const t = useMemo(() => getTranslations(language), [language]);
+
   useEffect(() => {
     setTimerSeconds(config.timerMinutes * 60);
   }, [config.timerMinutes]);
@@ -113,23 +117,23 @@ export default function PublicCheckout() {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    if (!formData.email) newErrors.email = "Campo obrigatório";
-    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "E-mail inválido";
+    if (!formData.email) newErrors.email = t.requiredField;
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = t.invalidEmail;
     
-    if (!formData.confirmEmail) newErrors.confirmEmail = "Campo obrigatório";
-    else if (formData.email !== formData.confirmEmail) newErrors.confirmEmail = "Os e-mails não coincidem";
+    if (!formData.confirmEmail) newErrors.confirmEmail = t.requiredField;
+    else if (formData.email !== formData.confirmEmail) newErrors.confirmEmail = t.emailsDoNotMatch;
 
-    if (!formData.name) newErrors.name = "Campo obrigatório";
+    if (!formData.name) newErrors.name = t.requiredField;
     
-    if (config.showSurname && !formData.surname) newErrors.surname = "Campo obrigatório";
-    if (config.showCpf && !formData.cpf) newErrors.cpf = "Campo obrigatório";
-    if (config.showCnpj && !formData.cnpj) newErrors.cnpj = "Campo obrigatório";
-    if (config.showPhone && !formData.phone) newErrors.phone = "Campo obrigatório";
+    if (config.showSurname && !formData.surname) newErrors.surname = t.requiredField;
+    if (config.showCpf && !formData.cpf) newErrors.cpf = t.requiredField;
+    if (config.showCnpj && !formData.cnpj) newErrors.cnpj = t.requiredField;
+    if (config.showPhone && !formData.phone) newErrors.phone = t.requiredField;
     
     if (config.showAddress) {
-      if (!formData.zip) newErrors.zip = "Campo obrigatório";
-      if (!formData.street) newErrors.street = "Campo obrigatório";
-      if (!formData.number) newErrors.number = "Campo obrigatório";
+      if (!formData.zip) newErrors.zip = t.requiredField;
+      if (!formData.street) newErrors.street = t.requiredField;
+      if (!formData.number) newErrors.number = t.requiredField;
     }
 
     setErrors(newErrors);
@@ -204,8 +208,8 @@ export default function PublicCheckout() {
   if (error || !data) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ backgroundColor: config.backgroundColor, color: config.textColor }}>
-        <h1 className="text-2xl font-bold mb-2">Link Inválido</h1>
-        <p style={{ color: `${config.textColor}99` }}>Este checkout não existe ou foi desativado.</p>
+        <h1 className="text-2xl font-bold mb-2">{t.invalidLink}</h1>
+        <p style={{ color: `${config.textColor}99` }}>{t.invalidLinkDescription}</p>
       </div>
     );
   }
@@ -222,14 +226,14 @@ export default function PublicCheckout() {
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle2 className="w-10 h-10 text-green-500" />
           </div>
-          <h1 className="text-3xl font-bold mb-4">Pagamento Confirmado!</h1>
-          <p className="text-lg opacity-80 mb-8">Obrigado pela sua compra. Verifique seu e-mail para acessar o produto.</p>
+          <h1 className="text-3xl font-bold mb-4">{t.paymentConfirmed}</h1>
+          <p className="text-lg opacity-80 mb-8">{t.paymentConfirmedDescription}</p>
           
           {upsellProducts.length > 0 && (
             <div className="mt-8 pt-8 border-t border-gray-100 text-left">
               <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
                 <Zap className="w-6 h-6 text-yellow-500 fill-yellow-500" />
-                Espere! Aproveite esta oferta exclusiva
+                {t.exclusiveOffer}
               </h2>
               <div className="grid grid-cols-1 gap-4">
                 {upsellProducts.map(p => (
@@ -249,7 +253,7 @@ export default function PublicCheckout() {
                       <div className="flex items-center justify-between mt-2">
                         <span className="text-xl font-bold text-primary">{(p.price/100).toFixed(2).replace('.', ',')} US$</span>
                         <Button size="sm" onClick={() => window.open(p.deliveryUrl || '#', '_blank')}>
-                          Comprar Agora
+                          {t.buyNow}
                         </Button>
                       </div>
                     </div>
@@ -264,7 +268,7 @@ export default function PublicCheckout() {
             className="mt-10"
             onClick={() => window.location.reload()}
           >
-            Voltar para o Início
+            {t.backToHome}
           </Button>
         </div>
       </div>
@@ -327,12 +331,12 @@ export default function PublicCheckout() {
 
             <div className="p-4 space-y-4">
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>E-mail para receber o produto</label>
+                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.emailLabel}</label>
                 <input 
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
-                  placeholder="Digite o e-mail que receberá a compra"
+                  placeholder={t.emailPlaceholder}
                   className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.email) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
@@ -345,12 +349,12 @@ export default function PublicCheckout() {
                 {(showErrors && errors.email) && <span className="text-[10px] text-red-500">{errors.email}</span>}
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Confirme seu e-mail</label>
+                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.confirmEmailLabel}</label>
                 <input 
                   type="email"
                   value={formData.confirmEmail}
                   onChange={(e) => handleInputChange("confirmEmail", e.target.value)}
-                  placeholder="Digite seu e-mail novamente"
+                  placeholder={t.confirmEmailPlaceholder}
                   className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.confirmEmail) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
@@ -363,12 +367,12 @@ export default function PublicCheckout() {
                 {(showErrors && errors.confirmEmail) && <span className="text-[10px] text-red-500">{errors.confirmEmail}</span>}
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{config.showSurname ? "Nome" : "Nome completo"}</label>
+                <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{config.showSurname ? t.nameLabel : t.fullNameLabel}</label>
                 <input 
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleInputChange("name", e.target.value)}
-                  placeholder={config.showSurname ? "Seu primeiro nome" : "Digite seu nome completo"}
+                  placeholder={config.showSurname ? t.namePlaceholder : t.fullNamePlaceholder}
                   className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.name) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                   style={{ 
                     backgroundColor: config.backgroundColor, 
@@ -382,12 +386,12 @@ export default function PublicCheckout() {
               </div>
               {config.showSurname && (
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Sobrenome</label>
+                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.surnameLabel}</label>
                   <input 
                     type="text"
                     value={formData.surname}
                     onChange={(e) => handleInputChange("surname", e.target.value)}
-                    placeholder="Seu sobrenome"
+                    placeholder={t.surnamePlaceholder}
                     className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.surname) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
@@ -402,12 +406,12 @@ export default function PublicCheckout() {
               )}
               {config.showCpf && (
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CPF</label>
+                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.cpfLabel}</label>
                   <input 
                     type="text"
                     value={formData.cpf}
                     onChange={(e) => handleInputChange("cpf", e.target.value)}
-                    placeholder="000.000.000-00"
+                    placeholder={t.cpfPlaceholder}
                     className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.cpf) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
@@ -422,12 +426,12 @@ export default function PublicCheckout() {
               )}
               {config.showCnpj && (
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CNPJ</label>
+                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.cnpjLabel}</label>
                   <input 
                     type="text"
                     value={formData.cnpj}
                     onChange={(e) => handleInputChange("cnpj", e.target.value)}
-                    placeholder="00.000.000/0000-00"
+                    placeholder={t.cnpjPlaceholder}
                     className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.cnpj) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                     style={{ 
                       backgroundColor: config.backgroundColor, 
@@ -442,7 +446,7 @@ export default function PublicCheckout() {
               )}
               {config.showPhone && (
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Número de Telefone</label>
+                  <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.phoneLabel}</label>
                   <PhoneInput
                     country={'br'}
                     enableSearch={true}
@@ -475,12 +479,12 @@ export default function PublicCheckout() {
               {config.showAddress && (
                 <>
                   <div className="space-y-1">
-                    <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>CEP</label>
+                    <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.zipLabel}</label>
                     <input 
                       type="text"
                       value={formData.zip}
                       onChange={(e) => handleInputChange("zip", e.target.value)}
-                      placeholder="00000-000"
+                      placeholder={t.zipPlaceholder}
                       className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.zip) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                       style={{ 
                         backgroundColor: config.backgroundColor, 
@@ -494,12 +498,12 @@ export default function PublicCheckout() {
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div className="col-span-2 space-y-1">
-                      <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Rua / Logradouro</label>
+                      <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.streetLabel}</label>
                       <input 
                         type="text"
                         value={formData.street}
                         onChange={(e) => handleInputChange("street", e.target.value)}
-                        placeholder="Nome da rua"
+                        placeholder={t.streetPlaceholder}
                         className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.street) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -512,12 +516,12 @@ export default function PublicCheckout() {
                       {(showErrors && errors.street) && <span className="text-[10px] text-red-500">{errors.street}</span>}
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Nº</label>
+                      <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>{t.numberLabel}</label>
                       <input 
                         type="text"
                         value={formData.number}
                         onChange={(e) => handleInputChange("number", e.target.value)}
-                        placeholder="123"
+                        placeholder={t.numberPlaceholder}
                         className={`w-full h-11 px-3 rounded-md border ${(showErrors && errors.number) ? 'border-red-500' : 'border-gray-300'} flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400`}
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -538,7 +542,7 @@ export default function PublicCheckout() {
               <div className="p-4 space-y-4">
                 <div className="flex items-center gap-2">
                   <Star className="w-4 h-4" style={{ fill: config.primaryColor, color: config.primaryColor }} />
-                  <span className="font-bold text-sm" style={{ color: config.textColor }}>Ofertas exclusivas para você:</span>
+                  <span className="font-bold text-sm" style={{ color: config.textColor }}>{t.youMayAlsoLike}:</span>
                 </div>
                 {orderBumpProductsData.map(p => {
                   const isSelected = orderBumpSelected.includes(p.id);
@@ -561,7 +565,7 @@ export default function PublicCheckout() {
                         )}
                         <div className="flex-1">
                           <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{p.name}</h4>
-                          <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
+                          <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || t.additionalProduct}</p>
                           <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
                             + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
                           </div>
@@ -581,7 +585,7 @@ export default function PublicCheckout() {
                           className="border-white/50 bg-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black pointer-events-none"
                           data-testid={`checkbox-order-bump-${p.id}`} 
                         />
-                        <span className="text-sm font-bold text-white">Quero comprar também!</span>
+                        <span className="text-sm font-bold text-white">{t.addToOrder}</span>
                       </div>
                     </div>
                   );
@@ -598,7 +602,7 @@ export default function PublicCheckout() {
                 )}
               </div>
               <div className="pt-4">
-                <h3 className="font-medium text-sm mb-3" style={{ color: config.textColor }}>Resumo do pedido</h3>
+                <h3 className="font-medium text-sm mb-3" style={{ color: config.textColor }}>{t.total}</h3>
                 <div className="flex justify-between items-center text-xs mb-2">
                   <span style={{ color: `${config.textColor}99` }}>{product.name}</span>
                   <span className="font-medium" style={{ color: config.textColor }}>{(product.price / 100).toFixed(2).replace('.', ',')} US$</span>
@@ -614,7 +618,7 @@ export default function PublicCheckout() {
                   );
                 })}
                 <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-                  <span className="font-bold text-xs" style={{ color: config.textColor }}>Total</span>
+                  <span className="font-bold text-xs" style={{ color: config.textColor }}>{t.total}</span>
                   <span className="font-bold text-lg" style={{ color: config.primaryColor }} data-testid="total-price">
                     {(calculateTotal() / 100).toFixed(2).replace('.', ',')} US$
                   </span>

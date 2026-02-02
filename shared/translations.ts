@@ -44,6 +44,7 @@ type TranslationKeys = {
   safeText: string;
   deliveryText: string;
   approvedText: string;
+  additionalProduct: string;
 };
 
 const translations: Record<CheckoutLanguage, TranslationKeys> = {
@@ -91,6 +92,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     safeText: "Compra segura",
     deliveryText: "Entrega via E-mail",
     approvedText: "Conteúdo aprovado",
+    additionalProduct: "Produto adicional",
   },
   en: {
     emailLabel: "Email to receive the product",
@@ -136,6 +138,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     safeText: "Safe purchase",
     deliveryText: "Delivery via Email",
     approvedText: "Approved content",
+    additionalProduct: "Additional product",
   },
   es: {
     emailLabel: "Correo electrónico para recibir el producto",
@@ -181,6 +184,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     safeText: "Compra segura",
     deliveryText: "Entrega por Correo Electrónico",
     approvedText: "Contenido aprobado",
+    additionalProduct: "Producto adicional",
   },
 };
 
