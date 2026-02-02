@@ -158,7 +158,7 @@ export default function CheckoutEditor() {
   const isNew = !checkoutId;
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'transfer' | 'paypal'>('paypal');
-  const [orderBumpSelected, setOrderBumpSelected] = useState(false);
+  const [orderBumpSelected, setOrderBumpSelected] = useState<number[]>([]);
   
   const [name, setName] = useState("");
   const [productId, setProductId] = useState("");

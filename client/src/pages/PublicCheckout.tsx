@@ -31,7 +31,7 @@ const defaultConfig: CheckoutConfig = {
   approvedText: "Approved content",
   testimonials: [],
   upsellProducts: [],
-  orderBumpProduct: null,
+  orderBumpProducts: [],
   payButtonText: "Buy now",
   footerText: "BerryPay © 2026. Todos os direitos reservados.",
   primaryColor: "#22a559",
