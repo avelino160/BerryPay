@@ -1053,7 +1053,7 @@ export default function CheckoutEditor() {
                               </div>
                             )}
                             <div className="flex-1">
-                              <h4 className="font-bold text-sm" style={{ color: config.textColor }}>{p.name}</h4>
+                              <h4 className="text-[17px] font-medium" style={{ color: config.textColor }}>{p.name}</h4>
                               <p className="text-xs mt-0.5 line-clamp-1" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
                               <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
                                 + R$ {(p.price / 100).toFixed(2).replace('.', ',')}
