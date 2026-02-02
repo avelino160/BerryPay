@@ -243,7 +243,7 @@ export default function CheckoutEditor() {
       setConfig({ ...config, upsellProducts: current.filter(x => x !== id) });
     } else {
       if (current.length >= 10) {
-        toast({ title: "Limite atingido", description: "Você pode selecionar no máximo 10 produtos de upsell", variant: "destructive" });
+        toast({ title: "Limite atingido", description: "Você pode selecionar no máximo 10 produtos no checkout", variant: "destructive" });
         return;
       }
       setConfig({ ...config, upsellProducts: [...current, id] });
