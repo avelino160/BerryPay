@@ -267,13 +267,13 @@ export default function PublicCheckout() {
                 <input 
                   type="email"
                   placeholder="Digite o e-mail que receberá a compra"
-                  className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: 'black'
+                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-email"
                 />
@@ -283,13 +283,13 @@ export default function PublicCheckout() {
                 <input 
                   type="email"
                   placeholder="Digite seu e-mail novamente"
-                  className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: 'black'
+                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-confirm-email"
                 />
@@ -299,13 +299,13 @@ export default function PublicCheckout() {
                 <input 
                   type="text"
                   placeholder="Digite seu nome completo"
-                  className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                  className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                   style={{ 
                     backgroundColor: config.backgroundColor, 
                     color: config.textColor,
                     // @ts-ignore
                     '--tw-ring-color': config.primaryColor,
-                    borderColor: 'black'
+                    borderColor: '#d1d5db'
                   } as React.CSSProperties}
                   data-testid="input-name"
                 />
@@ -316,13 +316,13 @@ export default function PublicCheckout() {
                   <input 
                     type="text"
                     placeholder="000.000.000-00"
-                    className="w-full h-11 px-3 rounded-md border border-black flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                    className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                     style={{ 
                       backgroundColor: config.backgroundColor, 
                       color: config.textColor,
                       // @ts-ignore
                       '--tw-ring-color': config.primaryColor,
-                      borderColor: 'black'
+                      borderColor: '#d1d5db'
                     } as React.CSSProperties}
                     data-testid="input-cpf"
                   />
@@ -333,7 +333,7 @@ export default function PublicCheckout() {
                   <label className="block text-[11px] uppercase tracking-tight font-medium" style={{ color: config.textColor }}>Número de Telefone</label>
                   <div className="flex gap-2">
                     <Select defaultValue="BR">
-                      <SelectTrigger className="w-[100px] h-11 border-black text-xs font-medium focus:ring-1" style={{ backgroundColor: config.backgroundColor, color: config.textColor, '--tw-ring-color': config.primaryColor } as React.CSSProperties}>
+                      <SelectTrigger className="w-[100px] h-11 border-gray-300 text-xs font-medium focus:ring-1" style={{ backgroundColor: config.backgroundColor, color: config.textColor, '--tw-ring-color': config.primaryColor, borderColor: '#d1d5db' } as React.CSSProperties}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent style={{ backgroundColor: config.highlightColor }}>
@@ -372,13 +372,13 @@ export default function PublicCheckout() {
                     <input 
                       type="tel"
                       placeholder="(00) 00000-0000"
-                      className="flex-1 h-11 px-3 rounded-md border border-black text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                      className="flex-1 h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                       style={{ 
                         backgroundColor: config.backgroundColor, 
                         color: config.textColor,
                         // @ts-ignore
                         '--tw-ring-color': config.primaryColor,
-                        borderColor: 'black'
+                        borderColor: '#d1d5db'
                       } as React.CSSProperties}
                       data-testid="input-phone"
                     />
