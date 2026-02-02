@@ -67,7 +67,8 @@ export default function Settings() {
     paypalWebhookId: "",
     facebookPixelId: "",
     utmfyToken: "",
-    environment: "production"
+    environment: "production",
+    checkoutLanguage: "pt" as "pt" | "en" | "es"
   });
 
   useEffect(() => {
@@ -78,7 +79,8 @@ export default function Settings() {
         paypalWebhookId: settings.paypalWebhookId || "",
         facebookPixelId: settings.facebookPixelId || "",
         utmfyToken: settings.utmfyToken || "",
-        environment: "production"
+        environment: "production",
+        checkoutLanguage: (settings.checkoutLanguage as "pt" | "en" | "es") || "pt"
       });
     }
   }, [settings]);
@@ -171,6 +173,58 @@ export default function Settings() {
                 <Save className="w-4 h-4 mr-2" />
               )}
               Salvar Gateway
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="bg-[#18181b] border-zinc-800/60 shadow-lg mb-8">
+        <CardHeader className="border-b border-zinc-800/50 pb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center border border-purple-500/20">
+              <Wallet className="w-5 h-5 text-purple-500" />
+            </div>
+            <div>
+              <CardTitle className="text-lg text-white">Idioma do Checkout</CardTitle>
+              <CardDescription className="text-zinc-500">
+                Selecione o idioma que será exibido na página de checkout para seus clientes.
+              </CardDescription>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-6 space-y-6">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-zinc-400">Idioma</label>
+            <Select 
+              value={form.checkoutLanguage} 
+              onValueChange={(value: "pt" | "en" | "es") => setForm({...form, checkoutLanguage: value})}
+            >
+              <SelectTrigger className="bg-zinc-900 border-zinc-800 h-11" data-testid="select-checkout-language">
+                <SelectValue placeholder="Selecione um idioma" />
+              </SelectTrigger>
+              <SelectContent className="bg-zinc-900 border-zinc-800">
+                <SelectItem value="pt">Português</SelectItem>
+                <SelectItem value="en">English</SelectItem>
+                <SelectItem value="es">Español</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-zinc-600">
+              O checkout exibirá apenas textos no idioma selecionado, sem opção de troca.
+            </p>
+          </div>
+
+          <div className="pt-4 flex justify-end">
+            <Button 
+              onClick={handleSave} 
+              disabled={updateSettings.isPending}
+              className="bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-900/20 border-0"
+            >
+              {updateSettings.isPending ? (
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              ) : (
+                <Save className="w-4 h-4 mr-2" />
+              )}
+              Salvar Idioma
             </Button>
           </div>
         </CardContent>

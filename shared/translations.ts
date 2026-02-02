@@ -1,0 +1,191 @@
+import { CheckoutLanguage } from "./schema";
+
+type TranslationKeys = {
+  emailLabel: string;
+  emailPlaceholder: string;
+  confirmEmailLabel: string;
+  confirmEmailPlaceholder: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  fullNameLabel: string;
+  fullNamePlaceholder: string;
+  surnameLabel: string;
+  surnamePlaceholder: string;
+  cpfLabel: string;
+  cpfPlaceholder: string;
+  cnpjLabel: string;
+  cnpjPlaceholder: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  zipLabel: string;
+  zipPlaceholder: string;
+  streetLabel: string;
+  streetPlaceholder: string;
+  numberLabel: string;
+  numberPlaceholder: string;
+  requiredField: string;
+  invalidEmail: string;
+  emailsDoNotMatch: string;
+  invalidLink: string;
+  invalidLinkDescription: string;
+  paymentConfirmed: string;
+  paymentConfirmedDescription: string;
+  exclusiveOffer: string;
+  buyNow: string;
+  backToHome: string;
+  youMayAlsoLike: string;
+  addToOrder: string;
+  total: string;
+  securePayment: string;
+  instantAccess: string;
+  instantAccessDescription: string;
+  securePaymentDescription: string;
+  privacyText: string;
+  safeText: string;
+  deliveryText: string;
+  approvedText: string;
+};
+
+const translations: Record<CheckoutLanguage, TranslationKeys> = {
+  pt: {
+    emailLabel: "E-mail para receber o produto",
+    emailPlaceholder: "Digite o e-mail que receberá a compra",
+    confirmEmailLabel: "Confirme seu e-mail",
+    confirmEmailPlaceholder: "Digite seu e-mail novamente",
+    nameLabel: "Nome",
+    namePlaceholder: "Seu primeiro nome",
+    fullNameLabel: "Nome completo",
+    fullNamePlaceholder: "Digite seu nome completo",
+    surnameLabel: "Sobrenome",
+    surnamePlaceholder: "Seu sobrenome",
+    cpfLabel: "CPF",
+    cpfPlaceholder: "000.000.000-00",
+    cnpjLabel: "CNPJ",
+    cnpjPlaceholder: "00.000.000/0000-00",
+    phoneLabel: "Número de Telefone",
+    phonePlaceholder: "(00) 00000-0000",
+    zipLabel: "CEP",
+    zipPlaceholder: "00000-000",
+    streetLabel: "Rua / Logradouro",
+    streetPlaceholder: "Nome da rua",
+    numberLabel: "Número",
+    numberPlaceholder: "Nº",
+    requiredField: "Campo obrigatório",
+    invalidEmail: "E-mail inválido",
+    emailsDoNotMatch: "Os e-mails não coincidem",
+    invalidLink: "Link Inválido",
+    invalidLinkDescription: "Este checkout não existe ou foi desativado.",
+    paymentConfirmed: "Pagamento Confirmado!",
+    paymentConfirmedDescription: "Obrigado pela sua compra. Verifique seu e-mail para acessar o produto.",
+    exclusiveOffer: "Espere! Aproveite esta oferta exclusiva",
+    buyNow: "Comprar Agora",
+    backToHome: "Voltar para o Início",
+    youMayAlsoLike: "Você também pode gostar",
+    addToOrder: "Adicionar ao pedido",
+    total: "Total",
+    securePayment: "Pagamento Seguro",
+    instantAccess: "ACESSO IMEDIATO",
+    instantAccessDescription: "Seu produto disponível em instantes",
+    securePaymentDescription: "Dados protegidos e criptografados",
+    privacyText: "Suas informações estão 100% seguras",
+    safeText: "Compra segura",
+    deliveryText: "Entrega via E-mail",
+    approvedText: "Conteúdo aprovado",
+  },
+  en: {
+    emailLabel: "Email to receive the product",
+    emailPlaceholder: "Enter the email that will receive the purchase",
+    confirmEmailLabel: "Confirm your email",
+    confirmEmailPlaceholder: "Enter your email again",
+    nameLabel: "First Name",
+    namePlaceholder: "Your first name",
+    fullNameLabel: "Full Name",
+    fullNamePlaceholder: "Enter your full name",
+    surnameLabel: "Last Name",
+    surnamePlaceholder: "Your last name",
+    cpfLabel: "CPF",
+    cpfPlaceholder: "000.000.000-00",
+    cnpjLabel: "CNPJ",
+    cnpjPlaceholder: "00.000.000/0000-00",
+    phoneLabel: "Phone Number",
+    phonePlaceholder: "(00) 00000-0000",
+    zipLabel: "ZIP Code",
+    zipPlaceholder: "00000-000",
+    streetLabel: "Street Address",
+    streetPlaceholder: "Street name",
+    numberLabel: "Number",
+    numberPlaceholder: "No.",
+    requiredField: "Required field",
+    invalidEmail: "Invalid email",
+    emailsDoNotMatch: "Emails do not match",
+    invalidLink: "Invalid Link",
+    invalidLinkDescription: "This checkout does not exist or has been disabled.",
+    paymentConfirmed: "Payment Confirmed!",
+    paymentConfirmedDescription: "Thank you for your purchase. Check your email to access the product.",
+    exclusiveOffer: "Wait! Take advantage of this exclusive offer",
+    buyNow: "Buy Now",
+    backToHome: "Back to Home",
+    youMayAlsoLike: "You may also like",
+    addToOrder: "Add to order",
+    total: "Total",
+    securePayment: "Secure Payment",
+    instantAccess: "INSTANT ACCESS",
+    instantAccessDescription: "Your product available instantly",
+    securePaymentDescription: "Protected and encrypted data",
+    privacyText: "Your information is 100% secure",
+    safeText: "Safe purchase",
+    deliveryText: "Delivery via Email",
+    approvedText: "Approved content",
+  },
+  es: {
+    emailLabel: "Correo electrónico para recibir el producto",
+    emailPlaceholder: "Ingrese el correo que recibirá la compra",
+    confirmEmailLabel: "Confirme su correo electrónico",
+    confirmEmailPlaceholder: "Ingrese su correo nuevamente",
+    nameLabel: "Nombre",
+    namePlaceholder: "Su primer nombre",
+    fullNameLabel: "Nombre completo",
+    fullNamePlaceholder: "Ingrese su nombre completo",
+    surnameLabel: "Apellido",
+    surnamePlaceholder: "Su apellido",
+    cpfLabel: "CPF",
+    cpfPlaceholder: "000.000.000-00",
+    cnpjLabel: "CNPJ",
+    cnpjPlaceholder: "00.000.000/0000-00",
+    phoneLabel: "Número de Teléfono",
+    phonePlaceholder: "(00) 00000-0000",
+    zipLabel: "Código Postal",
+    zipPlaceholder: "00000-000",
+    streetLabel: "Calle / Dirección",
+    streetPlaceholder: "Nombre de la calle",
+    numberLabel: "Número",
+    numberPlaceholder: "Nº",
+    requiredField: "Campo obligatorio",
+    invalidEmail: "Correo inválido",
+    emailsDoNotMatch: "Los correos no coinciden",
+    invalidLink: "Enlace Inválido",
+    invalidLinkDescription: "Este checkout no existe o fue desactivado.",
+    paymentConfirmed: "¡Pago Confirmado!",
+    paymentConfirmedDescription: "Gracias por su compra. Revise su correo para acceder al producto.",
+    exclusiveOffer: "¡Espere! Aproveche esta oferta exclusiva",
+    buyNow: "Comprar Ahora",
+    backToHome: "Volver al Inicio",
+    youMayAlsoLike: "También te puede gustar",
+    addToOrder: "Agregar al pedido",
+    total: "Total",
+    securePayment: "Pago Seguro",
+    instantAccess: "ACCESO INMEDIATO",
+    instantAccessDescription: "Su producto disponible al instante",
+    securePaymentDescription: "Datos protegidos y encriptados",
+    privacyText: "Su información está 100% segura",
+    safeText: "Compra segura",
+    deliveryText: "Entrega por Correo Electrónico",
+    approvedText: "Contenido aprobado",
+  },
+};
+
+export function getTranslations(language: CheckoutLanguage): TranslationKeys {
+  return translations[language] || translations.pt;
+}
+
+export type { TranslationKeys };
