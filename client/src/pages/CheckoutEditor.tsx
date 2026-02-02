@@ -44,6 +44,9 @@ const defaultConfig: CheckoutConfig = {
   showTimer: false,
   showPhone: false,
   showCpf: false,
+  showSurname: false,
+  showCnpj: false,
+  showAddress: false,
 };
 
 import { timerIcon } from "@/lib/assets";
@@ -326,12 +329,39 @@ export default function CheckoutEditor() {
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
+                    id="showSurname"
+                    checked={config.showSurname}
+                    onCheckedChange={(checked) => setConfig({...config, showSurname: !!checked})}
+                    data-testid="checkbox-show-surname"
+                  />
+                  <Label htmlFor="showSurname" className="text-sm text-white cursor-pointer">Mostrar Campo de Sobrenome</Label>
+                </div>
+                <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Checkbox 
                     id="showCpf"
                     checked={config.showCpf}
                     onCheckedChange={(checked) => setConfig({...config, showCpf: !!checked})}
                     data-testid="checkbox-show-cpf"
                   />
                   <Label htmlFor="showCpf" className="text-sm text-white cursor-pointer">Mostrar Campo de CPF</Label>
+                </div>
+                <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Checkbox 
+                    id="showCnpj"
+                    checked={config.showCnpj}
+                    onCheckedChange={(checked) => setConfig({...config, showCnpj: !!checked})}
+                    data-testid="checkbox-show-cnpj"
+                  />
+                  <Label htmlFor="showCnpj" className="text-sm text-white cursor-pointer">Mostrar Campo de CNPJ</Label>
+                </div>
+                <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Checkbox 
+                    id="showAddress"
+                    checked={config.showAddress}
+                    onCheckedChange={(checked) => setConfig({...config, showAddress: !!checked})}
+                    data-testid="checkbox-show-address"
+                  />
+                  <Label htmlFor="showAddress" className="text-sm text-white cursor-pointer">Mostrar Campo de Endereço</Label>
                 </div>
               </div>
             </div>
@@ -850,10 +880,10 @@ export default function CheckoutEditor() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Nome completo</label>
+                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{config.showSurname ? "Nome" : "Nome completo"}</label>
                       <input 
                         type="text"
-                        placeholder="Digite seu nome completo"
+                        placeholder={config.showSurname ? "Seu primeiro nome" : "Digite seu nome completo"}
                         className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -866,6 +896,60 @@ export default function CheckoutEditor() {
                         required
                       />
                     </div>
+                    {config.showSurname && (
+                      <div className="space-y-1">
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Sobrenome</label>
+                        <input 
+                          type="text"
+                          placeholder="Digite seu sobrenome"
+                          className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                          style={{ 
+                            backgroundColor: config.backgroundColor, 
+                            color: config.textColor,
+                            // @ts-ignore
+                            '--tw-ring-color': config.primaryColor,
+                            borderColor: '#d1d5db'
+                          } as React.CSSProperties}
+                          data-testid="input-surname"
+                        />
+                      </div>
+                    )}
+                    {config.showCpf && (
+                      <div className="space-y-1">
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CPF</label>
+                        <input 
+                          type="text"
+                          placeholder="000.000.000-00"
+                          className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                          style={{ 
+                            backgroundColor: config.backgroundColor, 
+                            color: config.textColor,
+                            // @ts-ignore
+                            '--tw-ring-color': config.primaryColor,
+                            borderColor: '#d1d5db'
+                          } as React.CSSProperties}
+                          data-testid="input-cpf"
+                        />
+                      </div>
+                    )}
+                    {config.showCnpj && (
+                      <div className="space-y-1">
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CNPJ</label>
+                        <input 
+                          type="text"
+                          placeholder="00.000.000/0000-00"
+                          className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                          style={{ 
+                            backgroundColor: config.backgroundColor, 
+                            color: config.textColor,
+                            // @ts-ignore
+                            '--tw-ring-color': config.primaryColor,
+                            borderColor: '#d1d5db'
+                          } as React.CSSProperties}
+                          data-testid="input-cnpj"
+                        />
+                      </div>
+                    )}
                     {config.showPhone && (
                       <div className="space-y-1">
                         <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Celular</label>
@@ -884,6 +968,60 @@ export default function CheckoutEditor() {
                           required
                         />
                       </div>
+                    )}
+                    {config.showAddress && (
+                      <>
+                        <div className="space-y-1">
+                          <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CEP</label>
+                          <input 
+                            type="text"
+                            placeholder="00000-000"
+                            className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                            style={{ 
+                              backgroundColor: config.backgroundColor, 
+                              color: config.textColor,
+                              // @ts-ignore
+                              '--tw-ring-color': config.primaryColor,
+                              borderColor: '#d1d5db'
+                            } as React.CSSProperties}
+                            data-testid="input-zip"
+                          />
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="col-span-2 space-y-1">
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Rua / Logradouro</label>
+                            <input 
+                              type="text"
+                              placeholder="Nome da rua"
+                              className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                              style={{ 
+                                backgroundColor: config.backgroundColor, 
+                                color: config.textColor,
+                                // @ts-ignore
+                                '--tw-ring-color': config.primaryColor,
+                                borderColor: '#d1d5db'
+                              } as React.CSSProperties}
+                              data-testid="input-street"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Nº</label>
+                            <input 
+                              type="text"
+                              placeholder="123"
+                              className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
+                              style={{ 
+                                backgroundColor: config.backgroundColor, 
+                                color: config.textColor,
+                                // @ts-ignore
+                                '--tw-ring-color': config.primaryColor,
+                                borderColor: '#d1d5db'
+                              } as React.CSSProperties}
+                              data-testid="input-number"
+                            />
+                          </div>
+                        </div>
+                      </>
                     )}
                   </div>
 

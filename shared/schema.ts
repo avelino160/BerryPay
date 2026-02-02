@@ -67,6 +67,9 @@ export const checkouts = pgTable("checkouts", {
     showTimer: false,
     showPhone: false,
     showCpf: false,
+    showSurname: false,
+    showCnpj: false,
+    showAddress: false,
   }),
 });
 
@@ -101,6 +104,9 @@ export type CheckoutConfig = {
   showTimer: boolean;
   showPhone: boolean;
   showCpf: boolean;
+  showSurname: boolean;
+  showCnpj: boolean;
+  showAddress: boolean;
 };
 
 export const settings = pgTable("settings", {
