@@ -46,9 +46,14 @@ export default function CreateProduct() {
   const handleCreate = async () => {
     if (!isStepValid()) {
       setShowErrors(true);
+      
+      const isUrlInvalid = !newProduct.noEmailDelivery && 
+                          newProduct.deliveryUrl.trim() !== "" && 
+                          !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim());
+
       toast({ 
         title: "Campos obrigatórios", 
-        description: "Por favor, preencha todos os campos obrigatórios.", 
+        description: isUrlInvalid ? "Por favor, insira um link válido com domínio." : "Por favor, preencha todos os campos obrigatórios.", 
         variant: "destructive" 
       });
       return;
@@ -78,7 +83,11 @@ export default function CreateProduct() {
     if (step === 2) {
       // If "noEmailDelivery" is NOT checked, we require a delivery URL
       if (!newProduct.noEmailDelivery) {
-        return newProduct.deliveryUrl.trim() !== "";
+        if (newProduct.deliveryUrl.trim() === "") return false;
+        
+        // Simple URL/domain validation
+        const urlPattern = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+        return urlPattern.test(newProduct.deliveryUrl.trim());
       }
     }
     return true;
@@ -87,9 +96,14 @@ export default function CreateProduct() {
   const handleNext = () => {
     if (!isStepValid()) {
       setShowErrors(true);
+      
+      const isUrlInvalid = !newProduct.noEmailDelivery && 
+                          newProduct.deliveryUrl.trim() !== "" && 
+                          !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim());
+
       toast({
         title: "Campos obrigatórios",
-        description: "Preencha o nome, descrição e preço do produto para continuar.",
+        description: isUrlInvalid ? "Por favor, insira um link válido com domínio." : "Preencha o nome, descrição e preço do produto para continuar.",
         variant: "destructive"
       });
       return;
@@ -313,13 +327,21 @@ export default function CreateProduct() {
                         <label className="text-sm font-bold text-zinc-200">Link de Acesso</label>
                       </div>
                       <Input 
-                        className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${showErrors && !newProduct.deliveryUrl ? 'border-red-500/50 focus-visible:ring-red-500' : ''}`} 
+                        className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${
+                          showErrors && (
+                            !newProduct.deliveryUrl || 
+                            !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim())
+                          ) ? 'border-red-500/50 focus-visible:ring-red-500' : ''}`} 
                         placeholder="https://exemplo.com/acesso"
                         value={newProduct.deliveryUrl}
                         onChange={e => setNewProduct({...newProduct, deliveryUrl: e.target.value})}
                       />
-                      {showErrors && !newProduct.deliveryUrl && (
-                        <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                      {showErrors && (
+                        !newProduct.deliveryUrl ? (
+                          <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                        ) : !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(newProduct.deliveryUrl.trim()) ? (
+                          <p className="text-[10px] text-red-500 font-medium ml-1">Insira um link válido com domínio (ex: google.com)</p>
+                        ) : null
                       )}
                       <p className="text-[11px] text-zinc-500 ml-1 font-medium text-purple-400/80">Este é o link que o cliente receberá automaticamente no e-mail de entrega assim que o pagamento for aprovado.</p>
                     </div>
