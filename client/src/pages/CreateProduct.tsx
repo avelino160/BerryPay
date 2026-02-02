@@ -44,13 +44,13 @@ export default function CreateProduct() {
   };
 
   const handleCreate = async () => {
-    if (!newProduct.name || !newProduct.price) {
+    if (!isStepValid()) {
+      setShowErrors(true);
       toast({ 
         title: "Campos obrigatórios", 
-        description: "Por favor, preencha o nome e o preço do produto.", 
+        description: "Por favor, preencha todos os campos obrigatórios.", 
         variant: "destructive" 
       });
-      setStep(1);
       return;
     }
     try {
@@ -205,11 +205,14 @@ export default function CreateProduct() {
                       <label className="text-sm font-bold text-zinc-200">Nome do produto</label>
                     </div>
                     <Input 
-                      className="bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500" 
+                      className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${showErrors && !newProduct.name ? 'border-red-500/50 focus-visible:ring-red-500' : ''}`} 
                       value={newProduct.name}
                       onChange={e => setNewProduct({...newProduct, name: e.target.value})}
                       placeholder="Ex: Curso completo de Marketing Digital"
                     />
+                    {showErrors && !newProduct.name && (
+                      <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                    )}
                     <p className="text-[11px] text-zinc-500 ml-1">Este é o nome que aparecerá na página de checkout e no email</p>
                   </div>
 
@@ -221,11 +224,14 @@ export default function CreateProduct() {
                       <label className="text-sm font-bold text-zinc-200">Descrição</label>
                     </div>
                     <textarea 
-                      className="w-full bg-black/40 border border-zinc-800 rounded-md min-h-[150px] p-3 text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 text-white placeholder:text-zinc-600 resize-none" 
+                      className={`w-full bg-black/40 border border-zinc-800 rounded-md min-h-[150px] p-3 text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 text-white placeholder:text-zinc-600 resize-none ${showErrors && !newProduct.description ? 'border-red-500/50 focus:ring-red-500' : ''}`} 
                       value={newProduct.description}
                       onChange={e => setNewProduct({...newProduct, description: e.target.value})}
                       placeholder="Descreva detalhadamente o que seu cliente receberá ao comprar este produto..."
                     />
+                    {showErrors && !newProduct.description && (
+                      <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                    )}
                   </div>
                 </div>
 
@@ -255,7 +261,7 @@ export default function CreateProduct() {
                       type="number"
                       min="0"
                       step="0.01"
-                      className="bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500" 
+                      className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${showErrors && !newProduct.price ? 'border-red-500/50 focus-visible:ring-red-500' : ''}`} 
                       value={newProduct.price}
                       onChange={e => {
                         const val = e.target.value;
@@ -265,6 +271,9 @@ export default function CreateProduct() {
                       }}
                       placeholder="Ex: 19.90"
                     />
+                    {showErrors && !newProduct.price && (
+                      <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -304,11 +313,14 @@ export default function CreateProduct() {
                         <label className="text-sm font-bold text-zinc-200">Link de Acesso</label>
                       </div>
                       <Input 
-                        className="bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500" 
+                        className={`bg-black/40 border-zinc-800 h-11 focus-visible:ring-purple-500 ${showErrors && !newProduct.deliveryUrl ? 'border-red-500/50 focus-visible:ring-red-500' : ''}`} 
                         placeholder="https://exemplo.com/acesso"
                         value={newProduct.deliveryUrl}
                         onChange={e => setNewProduct({...newProduct, deliveryUrl: e.target.value})}
                       />
+                      {showErrors && !newProduct.deliveryUrl && (
+                        <p className="text-[10px] text-red-500 font-medium ml-1">Campo obrigatório</p>
+                      )}
                       <p className="text-[11px] text-zinc-500 ml-1 font-medium text-purple-400/80">Este é o link que o cliente receberá automaticamente no e-mail de entrega assim que o pagamento for aprovado.</p>
                     </div>
                   </div>
