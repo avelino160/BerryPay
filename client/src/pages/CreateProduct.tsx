@@ -29,6 +29,7 @@ export default function CreateProduct() {
     enableCustomSupport: false,
     noEmailDelivery: false
   });
+  const [showErrors, setShowErrors] = useState(false);
 
   const handleImageUpload = async (file: File) => {
     setImagePreview(URL.createObjectURL(file));
@@ -85,6 +86,7 @@ export default function CreateProduct() {
 
   const handleNext = () => {
     if (!isStepValid()) {
+      setShowErrors(true);
       toast({
         title: "Campos obrigatórios",
         description: "Preencha o nome, descrição e preço do produto para continuar.",
@@ -92,6 +94,7 @@ export default function CreateProduct() {
       });
       return;
     }
+    setShowErrors(false);
     setStep(step + 1);
   };
 
