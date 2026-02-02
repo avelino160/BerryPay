@@ -565,22 +565,6 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">Cor de Destaque (Inputs/Cards)</Label>
-              <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
-                <ColorPicker 
-                  value={config.highlightColor} 
-                  onChange={(color) => setConfig({...config, highlightColor: color})} 
-                  hidePresets
-                  hideOpacity
-                  hideAdvancedSliders
-                  hideColorTypeBtns
-                  width={340}
-                  height={150}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
               <Label className="text-xs text-zinc-400">Cor do Texto</Label>
               <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
                 <ColorPicker 
