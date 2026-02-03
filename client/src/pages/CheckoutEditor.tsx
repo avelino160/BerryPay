@@ -43,7 +43,7 @@ const defaultConfig: CheckoutConfig = {
   backgroundColor: "#f9fafb",
   highlightColor: "#f3f4f6",
   textColor: "#111827",
-  showChangeCountry: true,
+  showChangeCountry: false,
   showTimer: false,
   showPhone: false,
   showCpf: false,
