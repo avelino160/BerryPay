@@ -809,20 +809,9 @@ export default function CheckoutEditor() {
               ))}
             </div>
           </TabsContent>
-                      onChange={(e) => {
-                        const newList = [...config.testimonials];
-                        newList[index].text = e.target.value;
-                        setConfig({...config, testimonials: newList});
-                      }}
-                      className="bg-zinc-950 border-zinc-800 text-xs min-h-[60px] resize-none"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </TabsContent>
         </Tabs>
       </div>
+
       <div className="flex-1 flex flex-col bg-zinc-900/20 relative">
         <div className="h-14 border-b border-zinc-800/50 flex items-center justify-center gap-2">
           <Button 
