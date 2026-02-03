@@ -166,7 +166,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     confirmEmailPlaceholder: "Ingrese su correo novamente",
     nameLabel: "Nombre",
     namePlaceholder: "Su primer nombre",
-    fullNameLabel: "Nombre completo",
+    fullNameLabel: " Tu nombre completo",
     fullNamePlaceholder: "Ingrese su nombre completo",
     surnameLabel: "Apellido",
     surnamePlaceholder: "Su apellido",
