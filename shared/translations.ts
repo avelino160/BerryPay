@@ -107,8 +107,8 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     allRightsReserved: "© 2026 BerryPay Inc. Todos os direitos reservados.",
   },
   en: {
-    emailLabel: "Your email",
-    emailPlaceholder: "Your email",
+    emailLabel: "Your email address",
+    emailPlaceholder: "Your email address",
     confirmEmailLabel: "Confirm your email",
     confirmEmailPlaceholder: "Enter your email again",
     nameLabel: "First Name",
