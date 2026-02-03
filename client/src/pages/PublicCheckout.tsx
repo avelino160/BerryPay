@@ -3,7 +3,7 @@ import { useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, Star, Timer, CheckCircle2, Zap } from "lucide-react";
+import { Loader2, Star, Timer, CheckCircle2, Zap, ShieldCheck, Lock, CreditCard } from "lucide-react";
 import { Product, Checkout, CheckoutConfig, CheckoutLanguage } from "@shared/schema";
 import { getTranslations } from "@shared/translations";
 import { useState, useEffect, useMemo } from "react";
@@ -665,8 +665,29 @@ export default function PublicCheckout() {
         )}
       </div>
 
-      <footer className="py-4 border-t border-gray-200 text-center">
-        <p className="text-[10px]" style={{ color: `${config.textColor}66` }} data-testid="footer-text">{config.footerText}</p>
+      <footer className="py-10 border-t border-gray-200 text-center space-y-6 px-4 mt-8">
+        <div className="flex flex-wrap justify-center gap-6 text-[12px] font-medium" style={{ color: config.textColor }}>
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-green-600" />
+            <span>Pagamento 100% seguro</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Lock className="w-4 h-4 text-gray-500" />
+            <span>Site protegido</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <CreditCard className="w-4 h-4 text-gray-500" />
+            <span>Diversas formas de pagamento</span>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-[13px] max-w-3xl mx-auto leading-relaxed opacity-70" style={{ color: config.textColor }}>
+            Você está em uma página de checkout segura, criada com a tecnologia BerryPay. A responsabilidade pela oferta é do vendedor.
+          </p>
+          <p className="text-[13px] font-semibold opacity-70" style={{ color: config.textColor }} data-testid="footer-text">
+            © 2026 BerryPay Inc. Todos os direitos reservados.
+          </p>
+        </div>
       </footer>
     </div>
   );
