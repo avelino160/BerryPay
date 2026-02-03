@@ -525,7 +525,7 @@ export default function CheckoutEditor() {
             <Button onClick={() => setConfig({...config, testimonials: [...(config.testimonials || []), { id: Date.now().toString(), name: "Novo Depoimento", rating: 5, text: "Digite o depoimento aqui...", imageUrl: "" }]})} className="w-full bg-zinc-800 hover:bg-zinc-700 text-xs h-9 mb-4 font-bold">
               <Plus className="h-3 w-3 mr-2" /> ADICIONAR DEPOIMENTO
             </Button>
-            <div className="space-y-4">
+            <div className="space-y-4 pb-20">
               {(config.testimonials || []).map((tItem, index) => (
                 <div key={tItem.id} className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-xl space-y-3">
                   <div className="flex items-center justify-between">
@@ -534,6 +534,64 @@ export default function CheckoutEditor() {
                       <Trash2 className="h-3 w-3" />
                     </Button>
                   </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-[10px] text-zinc-500 uppercase font-bold">Foto do Cliente</Label>
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-zinc-950 border border-zinc-800 flex-shrink-0">
+                        {tItem.imageUrl ? (
+                          <img src={tItem.imageUrl} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-zinc-700">
+                            <Plus className="h-4 w-4" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <Input 
+                          type="file"
+                          accept="image/*"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              const formData = new FormData();
+                              formData.append("file", file);
+                              
+                              try {
+                                const response = await fetch("/api/upload", {
+                                  method: "POST",
+                                  body: formData,
+                                });
+                                
+                                if (response.ok) {
+                                  const data = await response.json();
+                                  const newList = [...config.testimonials];
+                                  newList[index].imageUrl = data.url;
+                                  setConfig({ ...config, testimonials: newList });
+                                  toast({ title: "Sucesso", description: "Foto enviada!" });
+                                } else {
+                                  toast({ title: "Erro", description: "Falha no upload", variant: "destructive" });
+                                }
+                              } catch (err) {
+                                toast({ title: "Erro", description: "Erro de conexão", variant: "destructive" });
+                              }
+                            }
+                          }}
+                          className="bg-zinc-950 border-zinc-800 h-8 text-[10px] p-0 file:bg-zinc-800 file:text-white file:border-0 file:rounded file:px-2 file:py-0 file:h-full file:mr-2 cursor-pointer"
+                        />
+                      </div>
+                      {tItem.imageUrl && (
+                        <Button size="icon" variant="ghost" className="h-8 w-8 text-zinc-500 hover:text-red-500" onClick={() => {
+                          const newList = [...config.testimonials];
+                          newList[index].imageUrl = "";
+                          setConfig({ ...config, testimonials: newList });
+                        }}>
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
                       <Label className="text-[10px] text-zinc-500 uppercase font-bold">Nome</Label>
