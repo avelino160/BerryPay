@@ -859,33 +859,33 @@ export default function CheckoutEditor() {
 
             <div className={`max-w-5xl mx-auto px-4 py-6 ${device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'grid grid-cols-3 gap-6' : 'flex justify-center')}`}>
               <div className={device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'col-span-2 space-y-4' : 'max-w-2xl w-full space-y-4')}>
-                {config.showChangeCountry && (
-                  <div className="flex justify-end mb-2">
-                    <Select 
-                      value={config.checkoutLanguage || "pt"} 
-                      onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
-                    >
-                      <SelectTrigger className="w-fit bg-transparent border-0 h-8 text-xs gap-2 focus:ring-0 focus:ring-offset-0 shadow-none hover:bg-black/5 rounded-full px-3 transition-colors" style={{ color: config.textColor }}>
-                        <div className="flex items-center gap-2">
-                          {config.checkoutLanguage === 'en' ? (
-                            <img src="https://flagcdn.com/w20/us.png" width="16" alt="USA" className="rounded-sm" />
-                          ) : config.checkoutLanguage === 'es' ? (
-                            <img src="https://flagcdn.com/w20/es.png" width="16" alt="Spain" className="rounded-sm" />
-                          ) : (
-                            <img src="https://flagcdn.com/w20/br.png" width="16" alt="Brazil" className="rounded-sm" />
-                          )}
-                          <SelectValue />
-                        </div>
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-gray-200">
-                        <SelectItem value="pt" className="text-xs">Português (BR)</SelectItem>
-                        <SelectItem value="en" className="text-xs">English (US)</SelectItem>
-                        <SelectItem value="es" className="text-xs">Español (ES)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                )}
                 <div className="rounded-lg border border-gray-200 overflow-hidden divide-y divide-gray-100" style={{ backgroundColor: config.backgroundColor }}>
+                  {config.showChangeCountry && (
+                    <div className="p-4 flex justify-end bg-gray-50/50 border-b border-gray-100">
+                      <Select 
+                        value={config.checkoutLanguage || "pt"} 
+                        onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                      >
+                        <SelectTrigger className="w-fit bg-transparent border-0 h-8 text-xs gap-2 focus:ring-0 focus:ring-offset-0 shadow-none hover:bg-black/5 rounded-full px-3 transition-colors" style={{ color: config.textColor }}>
+                          <div className="flex items-center gap-2">
+                            {config.checkoutLanguage === 'en' ? (
+                              <img src="https://flagcdn.com/w20/us.png" width="16" alt="USA" className="rounded-sm" />
+                            ) : config.checkoutLanguage === 'es' ? (
+                              <img src="https://flagcdn.com/w20/es.png" width="16" alt="Spain" className="rounded-sm" />
+                            ) : (
+                              <img src="https://flagcdn.com/w20/br.png" width="16" alt="Brazil" className="rounded-sm" />
+                            )}
+                            <SelectValue />
+                          </div>
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-gray-200">
+                          <SelectItem value="pt" className="text-xs">Português (BR)</SelectItem>
+                          <SelectItem value="en" className="text-xs">English (US)</SelectItem>
+                          <SelectItem value="es" className="text-xs">Español (ES)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                   <div className="p-4">
                     <div className="flex items-center gap-4">
                       {selectedProduct?.imageUrl ? (
