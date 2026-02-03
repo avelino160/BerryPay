@@ -296,7 +296,7 @@ export default function PublicCheckout() {
             {formatTime(timerSeconds)}
           </span>
           <Timer className="w-8 h-8 animate-pulse" />
-          <span className="tracking-tight font-normal text-[16px]" data-testid="timer-text">{config.timerText}</span>
+          <span className="tracking-tight font-normal text-[12px] lg:text-[17px]" style={{ fontSize: '12px' }} data-testid="timer-text">{config.timerText}</span>
         </div>
       )}
 
