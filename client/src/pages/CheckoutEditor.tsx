@@ -315,6 +315,22 @@ export default function CheckoutEditor() {
             <div className="space-y-2">
               <Label className="text-xs text-zinc-400 font-bold uppercase">{t.backToHome.includes('Voltar') ? 'Opções de Exibição' : t.backToHome.includes('Back') ? 'Display Options' : 'Opciones de Visualización'}</Label>
               <div className="flex flex-col gap-2">
+                <div className="space-y-2 mb-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Idioma Padrão' : t.backToHome.includes('Back') ? 'Default Language' : 'Idioma Predeterminado'}</Label>
+                  <Select 
+                    value={config.checkoutLanguage || "pt"} 
+                    onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                  >
+                    <SelectTrigger className="bg-zinc-950 border-zinc-800 h-9 text-sm" data-testid="select-checkout-language">
+                      <SelectValue placeholder={t.backToHome.includes('Voltar') ? 'Selecione um idioma' : t.backToHome.includes('Back') ? 'Select a language' : 'Seleccione un idioma'} />
+                    </SelectTrigger>
+                    <SelectContent className="bg-zinc-900 border-zinc-800">
+                      <SelectItem value="pt">Português</SelectItem>
+                      <SelectItem value="en">English</SelectItem>
+                      <SelectItem value="es">Español</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
                     id="showChangeCountry"
