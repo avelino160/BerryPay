@@ -45,6 +45,7 @@ type TranslationKeys = {
   deliveryText: string;
   approvedText: string;
   additionalProduct: string;
+  timerText: string;
 };
 
 const translations: Record<CheckoutLanguage, TranslationKeys> = {

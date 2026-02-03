@@ -21,6 +21,25 @@ import 'react-phone-input-2/lib/style.css';
 
 const defaultConfig: CheckoutConfig = {
   timerMinutes: 10,
+  timerText: "Oferta Especial por Tempo Limitado!",
+  timerColor: "#dc2626",
+  heroTitle: "Promoção por tempo limitado",
+  heroBadgeText: "7 DIAS",
+  heroImageUrl: "",
+  benefitsList: [
+    { icon: "zap", title: "ACESSO IMEDIATO", subtitle: "Seu produto disponível em instantes" },
+    { icon: "shield", title: "PAGAMENTO SEGURO", subtitle: "Dados protegidos e criptografados" }
+  ],
+  privacyText: "Your information is 100% secure",
+  safeText: "Safe purchase",
+  deliveryText: "Delivery via E-mail",
+  approvedText: "Approved content",
+  testimonials: [],
+  upsellProducts: [],
+  orderBumpProducts: [],
+  payButtonText: "Buy now",
+  footerText: "BerryPay © 2026. Todos os direitos reservados.",
+  primaryColor: "#22a559",
   backgroundColor: "#f9fafb",
   highlightColor: "#f3f4f6",
   textColor: "#111827",
