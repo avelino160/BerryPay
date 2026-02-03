@@ -54,8 +54,8 @@ type TranslationKeys = {
 
 const translations: Record<CheckoutLanguage, TranslationKeys> = {
   pt: {
-    emailLabel: "E-mail para receber o produto",
-    emailPlaceholder: "Digite o e-mail que receberá a compra",
+    emailLabel: "Seu e-mail",
+    emailPlaceholder: "Seu e-mail",
     confirmEmailLabel: "Confirme seu e-mail",
     confirmEmailPlaceholder: "Digite seu e-mail novamente",
     nameLabel: "Nome",
@@ -107,8 +107,8 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     allRightsReserved: "© 2026 BerryPay Inc. Todos os direitos reservados.",
   },
   en: {
-    emailLabel: "Email to receive the product",
-    emailPlaceholder: "Enter the email that will receive the purchase",
+    emailLabel: "Your email",
+    emailPlaceholder: "Your email",
     confirmEmailLabel: "Confirm your email",
     confirmEmailPlaceholder: "Enter your email again",
     nameLabel: "First Name",
@@ -160,8 +160,8 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     allRightsReserved: "© 2026 BerryPay Inc. All rights reserved.",
   },
   es: {
-    emailLabel: "Correo electrónico para recibir el producto",
-    emailPlaceholder: "Ingrese el correo que recibirá la compra",
+    emailLabel: "Su correo electrónico",
+    emailPlaceholder: "Su correo electrónico",
     confirmEmailLabel: "Confirme su correo electrónico",
     confirmEmailPlaceholder: "Ingrese su correo novamente",
     nameLabel: "Nombre",
