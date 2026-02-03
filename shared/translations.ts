@@ -90,7 +90,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     youMayAlsoLike: "Você também pode gostar",
     addToOrder: "Adicionar produto",
     total: "Total",
-    securePayment: "Pagamento Seguro",
+    securePayment: "Pagamento 100% Seguro",
     purchaseDetails: "Detalhes da compra",
     instantAccess: "ACESSO IMEDIATO",
     instantAccessDescription: "Seu produto disponível em instantes",
