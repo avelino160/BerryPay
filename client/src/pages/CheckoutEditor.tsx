@@ -507,7 +507,7 @@ export default function CheckoutEditor() {
           </TabsContent>
 
           <TabsContent value="testimonial" className="flex-1 overflow-y-auto p-4">
-            <Button onClick={() => setConfig({...config, testimonials: [...(config.testimonials || []), { id: Date.now(), name: "Novo Depoimento", rating: 5, text: "Digite o depoimento aqui...", imageUrl: "" }]})} className="w-full bg-zinc-800 hover:bg-zinc-700 text-xs h-9 mb-4 font-bold">
+            <Button onClick={() => setConfig({...config, testimonials: [...(config.testimonials || []), { id: Date.now().toString(), name: "Novo Depoimento", rating: 5, text: "Digite o depoimento aqui...", imageUrl: "" }]})} className="w-full bg-zinc-800 hover:bg-zinc-700 text-xs h-9 mb-4 font-bold">
               <Plus className="h-3 w-3 mr-2" /> ADICIONAR DEPOIMENTO
             </Button>
             <div className="space-y-4">
