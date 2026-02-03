@@ -93,6 +93,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     deliveryText: "Entrega via E-mail",
     approvedText: "Conteúdo aprovado",
     additionalProduct: "Produto adicional",
+    timerText: "Oferta Especial por Tempo Limitado!",
   },
   en: {
     emailLabel: "Email to receive the product",
@@ -139,6 +140,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     deliveryText: "Delivery via Email",
     approvedText: "Approved content",
     additionalProduct: "Additional product",
+    timerText: "Special Limited Time Offer!",
   },
   es: {
     emailLabel: "Correo electrónico para recibir el producto",
@@ -185,6 +187,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     deliveryText: "Entrega por Correo Electrónico",
     approvedText: "Contenido aprobado",
     additionalProduct: "Producto adicional",
+    timerText: "¡Oferta especial por tiempo limitado!",
   },
 };
 

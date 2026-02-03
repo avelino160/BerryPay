@@ -21,25 +21,6 @@ import 'react-phone-input-2/lib/style.css';
 
 const defaultConfig: CheckoutConfig = {
   timerMinutes: 10,
-  timerText: "Oferta Especial por Tempo Limitado!",
-  timerColor: "#dc2626",
-  heroTitle: "Promoção por tempo limitado",
-  heroBadgeText: "7 DIAS",
-  heroImageUrl: "",
-  benefitsList: [
-    { icon: "zap", title: "ACESSO IMEDIATO", subtitle: "Seu produto disponível em instantes" },
-    { icon: "shield", title: "PAGAMENTO SEGURO", subtitle: "Dados protegidos e criptografados" }
-  ],
-  privacyText: "Your information is 100% secure",
-  safeText: "Safe purchase",
-  deliveryText: "Delivery via E-mail",
-  approvedText: "Approved content",
-  testimonials: [],
-  upsellProducts: [],
-  orderBumpProducts: [],
-  payButtonText: "Buy now",
-  footerText: "BerryPay © 2026. Todos os direitos reservados.",
-  primaryColor: "#22a559",
   backgroundColor: "#f9fafb",
   highlightColor: "#f3f4f6",
   textColor: "#111827",
@@ -341,14 +322,29 @@ export default function CheckoutEditor() {
                   />
                   <Label htmlFor="showChangeCountry" className="text-sm text-white cursor-pointer">Mostrar Seletor de Idioma</Label>
                 </div>
-                <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
-                  <Checkbox 
-                    id="showTimer"
-                    checked={config.showTimer}
-                    onCheckedChange={(checked) => setConfig({...config, showTimer: !!checked})}
-                    data-testid="checkbox-show-timer"
-                  />
-                  <Label htmlFor="showTimer" className="text-sm text-white cursor-pointer">Mostrar Timer de Oferta</Label>
+                <div className="flex flex-col gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <Checkbox 
+                      id="showTimer"
+                      checked={config.showTimer}
+                      onCheckedChange={(checked) => setConfig({...config, showTimer: !!checked})}
+                      data-testid="checkbox-show-timer"
+                    />
+                    <Label htmlFor="showTimer" className="text-sm text-white cursor-pointer">Mostrar Timer de Oferta</Label>
+                  </div>
+                  {config.showTimer && (
+                    <div className="mt-2 space-y-1 pl-6">
+                      <Label className="text-[10px] text-zinc-500 uppercase">Tempo em Minutos</Label>
+                      <Input
+                        type="number"
+                        min="1"
+                        max="60"
+                        value={config.timerMinutes}
+                        onChange={(e) => setConfig({...config, timerMinutes: parseInt(e.target.value) || 1})}
+                        className="bg-zinc-950 border-zinc-800 h-8 text-xs"
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -845,7 +841,7 @@ export default function CheckoutEditor() {
                   {formatTime(timerSeconds)}
                 </span>
                 <Timer className="w-8 h-8 animate-pulse" />
-                <span className="tracking-tight font-normal text-[16px]">{config.timerText}</span>
+                <span className="tracking-tight font-normal text-[16px]">{t.timerText}</span>
               </div>
             )}
 
