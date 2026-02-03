@@ -717,7 +717,7 @@ export default function CheckoutEditor() {
                         <span className="font-bold text-sm" style={{ color: config.textColor }}>{t.exclusiveOffer}:</span>
                       </div>
                       {orderBumpProducts.map(p => (
-                        <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
+                        <div key={p.id} className="rounded-lg overflow-hidden border-2 border-dashed" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
                           <div className="flex items-start gap-3 p-3">
                             {p.imageUrl ? (
                               <img src={p.imageUrl} alt="" className="w-20 h-20 object-cover rounded bg-gray-900" />

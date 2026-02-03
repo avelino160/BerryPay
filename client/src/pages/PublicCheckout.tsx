@@ -554,7 +554,7 @@ export default function PublicCheckout() {
                     }
                   };
                   return (
-                    <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.backgroundColor }}>
+                    <div key={p.id} className="rounded-lg overflow-hidden border-2 border-dashed" style={{ borderColor: config.primaryColor, backgroundColor: config.backgroundColor }}>
                       <div className="flex items-start gap-3 p-3">
                         {p.imageUrl ? (
                           <img src={p.imageUrl} alt="" className="w-14 h-14 object-cover rounded bg-gray-900" />
