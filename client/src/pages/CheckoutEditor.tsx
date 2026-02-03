@@ -531,7 +531,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">Você também pode gostar:</Label>
+              <Label className="text-xs text-zinc-400">Selecione os Orderbumps :</Label>
               <div className="space-y-2 max-h-[200px] overflow-y-auto p-1">
                 {products?.filter(p => p.id.toString() !== productId).map(p => (
                   <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
@@ -826,7 +826,6 @@ export default function CheckoutEditor() {
           </TabsContent>
         </Tabs>
       </div>
-
       <div className="flex-1 flex flex-col bg-zinc-900/20 relative">
         <div className="h-14 border-b border-zinc-800/50 flex items-center justify-center gap-2">
           <Button 
