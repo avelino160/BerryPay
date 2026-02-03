@@ -572,7 +572,7 @@ export default function PublicCheckout() {
                         </div>
                       </div>
                       <div 
-                        className="flex items-center gap-2 p-3 cursor-pointer" 
+                        className="flex items-center gap-2 p-3 cursor-pointer rounded-b-lg" 
                         style={{ backgroundColor: config.primaryColor, borderTop: `1px solid ${config.primaryColor}30` }}
                         onClick={toggleSelection}
                         data-testid={`order-bump-toggle-${p.id}`}

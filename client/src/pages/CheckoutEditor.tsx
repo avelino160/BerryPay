@@ -730,7 +730,7 @@ export default function CheckoutEditor() {
                               <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>+ {(p.price / 100).toFixed(2).replace('.', ',')} US$</div>
                             </div>
                           </div>
-                          <label className="flex items-center gap-2 p-3 cursor-pointer" style={{ backgroundColor: getSoftBackgroundColor(config.primaryColor), borderTop: `1px solid ${config.primaryColor}30` }}>
+                          <label className="flex items-center gap-2 p-3 cursor-pointer rounded-b-lg" style={{ backgroundColor: getSoftBackgroundColor(config.primaryColor), borderTop: `1px solid ${config.primaryColor}30` }}>
                             <Checkbox 
                               checked={orderBumpSelected.includes(p.id)} 
                               onCheckedChange={(checked) => checked ? setOrderBumpSelected([...orderBumpSelected, p.id]) : setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id))}
