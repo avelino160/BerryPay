@@ -280,7 +280,7 @@ export default function CheckoutEditor() {
             </Button>
             <h1 className="text-lg font-bold text-white uppercase tracking-tight">{t.backToHome.includes('Voltar') ? 'Editor de Checkout' : t.backToHome.includes('Back') ? 'Checkout Editor' : 'Editor de Checkout'}</h1>
           </div>
-          <Button onClick={handleSave} className="bg-purple-600 hover:bg-purple-700 h-8 px-4 text-xs font-bold gap-2" data-testid="button-save">
+          <Button onClick={handleSave} className="bg-purple-600 hover:bg-purple-700 h-8 px-4 text-xs font-bold gap-2 border-0 shadow-none" data-testid="button-save">
             <Save className="h-3 w-3" /> SALVAR
           </Button>
         </div>
