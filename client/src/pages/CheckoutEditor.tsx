@@ -757,7 +757,7 @@ export default function CheckoutEditor() {
               )}
             </div>
 
-            <footer className="py-10 text-center space-y-6 px-4 mt-8">
+            <footer className="py-10 text-center space-y-6 px-4">
               <div className="flex flex-wrap justify-center gap-6 text-[12px] font-medium" style={{ color: config.textColor }}>
                 <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-gray-500" /><span>{t.securePayment}</span></div>
                 <div className="flex items-center gap-1.5"><Lock className="w-4 h-4 text-gray-500" /><span>{t.safeSite}</span></div>
