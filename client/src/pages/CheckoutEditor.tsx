@@ -491,6 +491,21 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
+              <Label className="text-xs text-zinc-400 font-bold uppercase">Selecione Produto Upsell (Máx. 1)</Label>
+              <div className="space-y-2 max-h-[300px] overflow-y-auto p-1">
+                {products?.filter(p => p.id.toString() !== productId).map(p => (
+                  <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                    <Checkbox checked={config.upsellProducts?.includes(p.id)} onCheckedChange={() => toggleUpsell(p.id)} />
+                    <div className="flex-1">
+                      <div className="text-sm font-medium text-white">{p.name}</div>
+                      <div className="text-xs text-zinc-500">{(p.price / 100).toFixed(2).replace('.', ',')} US$</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
               <Label className="text-xs text-zinc-400 font-bold uppercase">Selecione Order Bump</Label>
               <div className="space-y-2 max-h-[300px] overflow-y-auto p-1">
                 {products?.filter(p => p.id.toString() !== productId).map(p => (
