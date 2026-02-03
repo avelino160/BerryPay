@@ -87,7 +87,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     buyNow: "Comprar Agora",
     backToHome: "Voltar para o Início",
     youMayAlsoLike: "Você também pode gostar",
-    addToOrder: "Adicionar ao pedido",
+    addToOrder: "Adicionar produto",
     total: "Total",
     securePayment: "Pagamento Seguro",
     purchaseDetails: "Detalhes da compra",

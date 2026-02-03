@@ -491,7 +491,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400 font-bold uppercase">Order Bump</Label>
+              <Label className="text-xs text-zinc-400 font-bold uppercase">Selecione Order Bump</Label>
               <div className="space-y-2 max-h-[300px] overflow-y-auto p-1">
                 {products?.filter(p => p.id.toString() !== productId).map(p => (
                   <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
@@ -707,7 +707,12 @@ export default function CheckoutEditor() {
                             </div>
                           </div>
                           <label className="flex items-center gap-2 p-3 cursor-pointer" style={{ backgroundColor: getSoftBackgroundColor(config.primaryColor), borderTop: `1px solid ${config.primaryColor}30` }}>
-                            <Checkbox checked={orderBumpSelected.includes(p.id)} onCheckedChange={(checked) => checked ? setOrderBumpSelected([...orderBumpSelected, p.id]) : setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id))} />
+                            <Checkbox 
+                              checked={orderBumpSelected.includes(p.id)} 
+                              onCheckedChange={(checked) => checked ? setOrderBumpSelected([...orderBumpSelected, p.id]) : setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id))}
+                              className="data-[state=checked]:bg-[var(--primary-color)] data-[state=checked]:border-[var(--primary-color)]"
+                              style={{ '--primary-color': config.primaryColor } as React.CSSProperties}
+                            />
                             <span className="text-sm font-medium" style={{ color: "#000000" }}>{t.addToOrder}!</span>
                           </label>
                         </div>
