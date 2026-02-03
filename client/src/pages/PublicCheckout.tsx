@@ -288,15 +288,15 @@ export default function PublicCheckout() {
     <div className="min-h-screen font-sans" style={{ backgroundColor: config.backgroundColor, color: config.textColor }}>
       {config.showTimer && (
         <div 
-          className="py-4 px-6 text-center text-white flex items-center justify-center gap-6 pt-[20px] pb-[20px]"
+          className="py-4 px-6 text-center text-white flex items-center justify-center gap-4 sm:gap-6 pt-[20px] pb-[20px]"
           style={{ backgroundColor: config.timerColor }}
           data-testid="timer-bar"
         >
-          <span className="font-mono tabular-nums text-[31px] font-extrabold bg-[transparent] text-justify" data-testid="timer-countdown">
+          <span className="font-mono tabular-nums text-[24px] sm:text-[31px] font-extrabold bg-[transparent] text-justify leading-none" data-testid="timer-countdown">
             {formatTime(timerSeconds)}
           </span>
-          <Timer className="w-8 h-8 animate-pulse" />
-          <span className="tracking-tight font-normal text-[12px] lg:text-[17px]" style={{ fontSize: '12px' }} data-testid="timer-text">{config.timerText}</span>
+          <Timer className="w-10 h-10 sm:w-8 sm:h-8 animate-pulse shrink-0" />
+          <span className="tracking-tight font-normal text-[12px] lg:text-[17px] leading-tight" data-testid="timer-text">{config.timerText}</span>
         </div>
       )}
 
