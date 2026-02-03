@@ -668,8 +668,8 @@ export default function CheckoutEditor() {
             {config.showTimer && (
               <div className="py-4 px-6 text-center text-white flex items-center justify-center gap-6" style={{ backgroundColor: config.timerColor }}>
                 <span className="font-mono tabular-nums text-[31px] font-extrabold">{formatTime(timerSeconds)}</span>
-                <Timer className="w-8 h-8 animate-pulse" />
-                <span className="tracking-tight font-normal text-[16px]">{t.timerText}</span>
+                <Timer className="w-[31px] h-[31px] animate-pulse" />
+                <span className="tracking-tight font-normal text-[8px]">{t.timerText}</span>
               </div>
             )}
 
