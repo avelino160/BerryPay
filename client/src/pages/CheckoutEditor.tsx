@@ -185,12 +185,16 @@ export default function CheckoutEditor() {
     return () => clearInterval(interval);
   }, [timerSeconds]);
 
+  const [editorLanguage, setEditorLanguage] = useState<CheckoutLanguage | null>(null);
+
   useEffect(() => {
     if (checkout) {
       setName(checkout.name);
       setProductId(checkout.productId.toString());
       if (checkout.config) {
         setConfig({ ...defaultConfig, ...checkout.config });
+        // Initial sync of editor language with saved config
+        setEditorLanguage((checkout.config.checkoutLanguage as CheckoutLanguage) || "pt");
       }
     }
   }, [checkout]);
@@ -220,7 +224,7 @@ export default function CheckoutEditor() {
           productId: parseInt(productId),
           slug: slug + '-' + Math.random().toString(36).substring(2, 7),
           active: true,
-          config,
+          config: { ...config, checkoutLanguage: editorLanguage || config.checkoutLanguage },
         });
         toast({ title: "Sucesso", description: "Checkout criado com sucesso!" });
       } else {
@@ -229,7 +233,7 @@ export default function CheckoutEditor() {
           data: {
             name,
             productId: parseInt(productId),
-            config,
+            config: { ...config, checkoutLanguage: editorLanguage || config.checkoutLanguage },
           }
         });
         toast({ title: "Sucesso", description: "Checkout atualizado com sucesso!" });
@@ -244,7 +248,8 @@ export default function CheckoutEditor() {
   const upsellProducts = products?.filter(p => config.upsellProducts.includes(p.id)) || [];
   const orderBumpProducts = products?.filter(p => config.orderBumpProducts.includes(p.id)) || [];
 
-  const t = getTranslations((config.checkoutLanguage as CheckoutLanguage) || "pt");
+  // Use editorLanguage for preview if set, otherwise fallback to config.checkoutLanguage
+  const t = getTranslations(editorLanguage || (config.checkoutLanguage as CheckoutLanguage) || "pt");
 
   const toggleUpsell = (id: number) => {
     const current = config.upsellProducts || [];
@@ -318,8 +323,8 @@ export default function CheckoutEditor() {
                 <div className="space-y-2 mb-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Idioma Padrão' : t.backToHome.includes('Back') ? 'Default Language' : 'Idioma Predeterminado'}</Label>
                   <Select 
-                    value={config.checkoutLanguage || "pt"} 
-                    onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                    value={editorLanguage || config.checkoutLanguage || "pt"} 
+                    onValueChange={(value: "pt" | "en" | "es") => setEditorLanguage(value)}
                   >
                     <SelectTrigger className="bg-zinc-950 border-zinc-800 h-9 text-sm" data-testid="select-checkout-language">
                       <SelectValue placeholder={t.backToHome.includes('Voltar') ? 'Selecione um idioma' : t.backToHome.includes('Back') ? 'Select a language' : 'Seleccione un idioma'} />
@@ -860,14 +865,14 @@ export default function CheckoutEditor() {
                 {config.showChangeCountry && (
                   <div className="flex justify-end mb-2">
                     <Select 
-                      value={config.checkoutLanguage || "pt"} 
-                      onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                      value={editorLanguage || config.checkoutLanguage || "pt"} 
+                      onValueChange={(value: "pt" | "en" | "es") => setEditorLanguage(value)}
                     >
                       <SelectTrigger className="w-fit bg-transparent border-0 h-8 text-xs gap-2 focus:ring-0 focus:ring-offset-0 shadow-none hover:bg-black/5 rounded-full px-3 transition-colors" style={{ color: config.textColor }}>
                         <div className="flex items-center gap-2">
-                          {config.checkoutLanguage === 'en' ? (
+                          {(editorLanguage || config.checkoutLanguage) === 'en' ? (
                             <img src="https://flagcdn.com/w20/us.png" width="16" alt="USA" className="rounded-sm" />
-                          ) : config.checkoutLanguage === 'es' ? (
+                          ) : (editorLanguage || config.checkoutLanguage) === 'es' ? (
                             <img src="https://flagcdn.com/w20/es.png" width="16" alt="Spain" className="rounded-sm" />
                           ) : (
                             <img src="https://flagcdn.com/w20/br.png" width="16" alt="Brazil" className="rounded-sm" />
