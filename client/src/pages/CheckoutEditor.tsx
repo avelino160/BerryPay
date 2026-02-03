@@ -873,7 +873,7 @@ export default function CheckoutEditor() {
 
             <div className={`max-w-5xl mx-auto px-4 py-6 ${device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'grid grid-cols-3 gap-6' : 'flex justify-center')}`}>
               <div className={device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'col-span-2 space-y-4' : 'max-w-2xl w-full space-y-4')}>
-                <div className="rounded-lg border border-gray-200 overflow-hidden divide-y divide-gray-100" style={{ backgroundColor: config.backgroundColor }}>
+                <div className="rounded-lg overflow-hidden divide-y divide-gray-100" style={{ backgroundColor: config.backgroundColor }}>
                   {config.showChangeCountry && (
                     <div className="p-4 flex justify-end bg-gray-50/50 border-b border-gray-100">
                       <Select 
@@ -1234,27 +1234,27 @@ export default function CheckoutEditor() {
                   </div>
             </div>
 
-            <footer className="py-10 border-t border-gray-200 text-center space-y-6 px-4 mt-8">
+            <footer className="py-10 text-center space-y-6 px-4 mt-8">
               <div className="flex flex-wrap justify-center gap-6 text-[12px] font-medium" style={{ color: config.textColor }}>
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-gray-500" />
-                  <span>Pagamento 100% seguro</span>
+                  <span>{t.securePayment}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Lock className="w-4 h-4 text-gray-500" />
-                  <span>Site protegido</span>
+                  <span>{t.safeSite}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CreditCard className="w-4 h-4 text-gray-500" />
-                  <span>Diversas formas de pagamento</span>
+                  <span>{t.variousPaymentMethods}</span>
                 </div>
               </div>
               <div className="space-y-2">
                 <p className="text-[13px] max-w-3xl mx-auto leading-relaxed opacity-70" style={{ color: config.textColor }}>
-                  Você está em uma página de checkout segura, criada com a tecnologia BerryPay. A responsabilidade pela oferta é do vendedor.
+                  {t.secureCheckoutTechnology}
                 </p>
                 <p className="text-[13px] font-semibold opacity-70" style={{ color: config.textColor }}>
-                  © 2026 BerryPay Inc. Todos os direitos reservados.
+                  {t.allRightsReserved}
                 </p>
               </div>
             </footer>

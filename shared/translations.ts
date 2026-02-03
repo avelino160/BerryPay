@@ -46,7 +46,10 @@ type TranslationKeys = {
   deliveryText: string;
   approvedText: string;
   additionalProduct: string;
-  timerText: string;
+  safeSite: string;
+  variousPaymentMethods: string;
+  secureCheckoutTechnology: string;
+  allRightsReserved: string;
 };
 
 const translations: Record<CheckoutLanguage, TranslationKeys> = {
@@ -97,6 +100,11 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     approvedText: "Conteúdo aprovado",
     additionalProduct: "Produto adicional",
     timerText: "Oferta Especial por Tempo Limitado!",
+    securePayment: "Pagamento 100% seguro",
+    safeSite: "Site protegido",
+    variousPaymentMethods: "Diversas formas de pagamento",
+    secureCheckoutTechnology: "Você está em uma página de checkout segura, criada com a tecnologia BerryPay. A responsabilidade pela oferta é do vendedor.",
+    allRightsReserved: "© 2026 BerryPay Inc. Todos os direitos reservados.",
   },
   en: {
     emailLabel: "Email to receive the product",
@@ -145,6 +153,11 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     approvedText: "Approved content",
     additionalProduct: "Additional product",
     timerText: "Special Limited Time Offer!",
+    securePayment: "100% Secure Payment",
+    safeSite: "Safe Site",
+    variousPaymentMethods: "Various payment methods",
+    secureCheckoutTechnology: "You are on a secure checkout page, created with BerryPay technology. Responsibility for the offer lies with the seller.",
+    allRightsReserved: "© 2026 BerryPay Inc. All rights reserved.",
   },
   es: {
     emailLabel: "Correo electrónico para recibir el producto",
@@ -193,6 +206,11 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     approvedText: "Contenido aprobado",
     additionalProduct: "Producto adicional",
     timerText: "¡Oferta especial por tempo limitado!",
+    securePayment: "Pago 100% seguro",
+    safeSite: "Sitio protegido",
+    variousPaymentMethods: "Diversas formas de pago",
+    secureCheckoutTechnology: "Estás en una página de pago segura, creada con tecnología BerryPay. La responsabilidad de la oferta es del vendedor.",
+    allRightsReserved: "© 2026 BerryPay Inc. Todos los derechos reservados.",
   },
 };
 
