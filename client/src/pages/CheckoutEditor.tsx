@@ -315,21 +315,14 @@ export default function CheckoutEditor() {
             <div className="space-y-2">
               <Label className="text-xs text-zinc-400 font-bold uppercase">{t.backToHome.includes('Voltar') ? 'Opções de Exibição' : t.backToHome.includes('Back') ? 'Display Options' : 'Opciones de Visualización'}</Label>
               <div className="flex flex-col gap-2">
-                <div className="space-y-2 mb-2">
-                  <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Idioma do Checkout' : t.backToHome.includes('Back') ? 'Checkout Language' : 'Idioma del Checkout'}</Label>
-                  <Select 
-                    value={config.checkoutLanguage || "pt"} 
-                    onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
-                  >
-                    <SelectTrigger className="bg-zinc-900/50 border-zinc-800 h-9 text-sm" data-testid="select-checkout-language">
-                      <SelectValue placeholder={t.backToHome.includes('Voltar') ? 'Selecione um idioma' : t.backToHome.includes('Back') ? 'Select a language' : 'Seleccione un idioma'} />
-                    </SelectTrigger>
-                    <SelectContent className="bg-zinc-900 border-zinc-800">
-                      <SelectItem value="pt">Português</SelectItem>
-                      <SelectItem value="en">English</SelectItem>
-                      <SelectItem value="es">Español</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Checkbox 
+                    id="showChangeCountry"
+                    checked={config.showChangeCountry}
+                    onCheckedChange={(checked) => setConfig({...config, showChangeCountry: !!checked})}
+                    data-testid="checkbox-show-change-country"
+                  />
+                  <Label htmlFor="showChangeCountry" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Seletor de Idioma' : t.backToHome.includes('Back') ? 'Show Language Selector' : 'Mostrar Selector de Idioma'}</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -848,6 +841,32 @@ export default function CheckoutEditor() {
 
             <div className={`max-w-5xl mx-auto px-4 py-6 ${device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'grid grid-cols-3 gap-6' : 'flex justify-center')}`}>
               <div className={device === 'mobile' ? 'space-y-4' : (config.testimonials && config.testimonials.length > 0 ? 'col-span-2 space-y-4' : 'max-w-2xl w-full space-y-4')}>
+                {config.showChangeCountry && (
+                  <div className="flex justify-end mb-2">
+                    <Select 
+                      value={config.checkoutLanguage || "pt"} 
+                      onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                    >
+                      <SelectTrigger className="w-fit bg-transparent border-0 h-8 text-xs gap-2 focus:ring-0 focus:ring-offset-0 shadow-none hover:bg-black/5 rounded-full px-3 transition-colors" style={{ color: config.textColor }}>
+                        <div className="flex items-center gap-2">
+                          {config.checkoutLanguage === 'en' ? (
+                            <img src="https://flagcdn.com/w20/us.png" width="16" alt="USA" className="rounded-sm" />
+                          ) : config.checkoutLanguage === 'es' ? (
+                            <img src="https://flagcdn.com/w20/es.png" width="16" alt="Spain" className="rounded-sm" />
+                          ) : (
+                            <img src="https://flagcdn.com/w20/br.png" width="16" alt="Brazil" className="rounded-sm" />
+                          )}
+                          <SelectValue />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="bg-white border-gray-200">
+                        <SelectItem value="pt" className="text-xs">Português (BR)</SelectItem>
+                        <SelectItem value="en" className="text-xs">English (US)</SelectItem>
+                        <SelectItem value="es" className="text-xs">Español (ES)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
                 <div className="rounded-lg border border-gray-200 overflow-hidden divide-y divide-gray-100" style={{ backgroundColor: config.backgroundColor }}>
                   <div className="p-4">
                     <div className="flex items-center gap-4">
