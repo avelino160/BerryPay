@@ -37,6 +37,7 @@ type TranslationKeys = {
   addToOrder: string;
   total: string;
   securePayment: string;
+  purchaseDetails: string;
   instantAccess: string;
   instantAccessDescription: string;
   securePaymentDescription: string;
@@ -86,6 +87,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     addToOrder: "Adicionar ao pedido",
     total: "Total",
     securePayment: "Pagamento Seguro",
+    purchaseDetails: "Detalhes da compra",
     instantAccess: "ACESSO IMEDIATO",
     instantAccessDescription: "Seu produto disponível em instantes",
     securePaymentDescription: "Dados protegidos e criptografados",
@@ -133,6 +135,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     addToOrder: "Add to order",
     total: "Total",
     securePayment: "Secure Payment",
+    purchaseDetails: "Purchase details",
     instantAccess: "INSTANT ACCESS",
     instantAccessDescription: "Your product available instantly",
     securePaymentDescription: "Protected and encrypted data",
@@ -147,7 +150,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     emailLabel: "Correo electrónico para recibir el producto",
     emailPlaceholder: "Ingrese el correo que recibirá la compra",
     confirmEmailLabel: "Confirme su correo electrónico",
-    confirmEmailPlaceholder: "Ingrese su correo nuevamente",
+    confirmEmailPlaceholder: "Ingrese su correo novamente",
     nameLabel: "Nombre",
     namePlaceholder: "Su primer nombre",
     fullNameLabel: "Nombre completo",
@@ -174,12 +177,13 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     paymentConfirmed: "¡Pago Confirmado!",
     paymentConfirmedDescription: "Gracias por su compra. Revise su correo para acceder al producto.",
     exclusiveOffer: "¡Espere! Aproveche esta oferta exclusiva",
-    buyNow: "Comprar Ahora",
+    buyNow: "Comprar Agora",
     backToHome: "Volver al Inicio",
     youMayAlsoLike: "También te puede gustar",
     addToOrder: "Agregar al pedido",
     total: "Total",
     securePayment: "Pago Seguro",
+    purchaseDetails: "Detalles de la compra",
     instantAccess: "ACCESO INMEDIATO",
     instantAccessDescription: "Su producto disponible al instante",
     securePaymentDescription: "Datos protegidos y encriptados",
@@ -188,7 +192,7 @@ const translations: Record<CheckoutLanguage, TranslationKeys> = {
     deliveryText: "Entrega por Correo Electrónico",
     approvedText: "Contenido aprobado",
     additionalProduct: "Producto adicional",
-    timerText: "¡Oferta especial por tiempo limitado!",
+    timerText: "¡Oferta especial por tempo limitado!",
   },
 };
 
