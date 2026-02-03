@@ -734,7 +734,7 @@ export default function CheckoutEditor() {
                             <Checkbox 
                               checked={orderBumpSelected.includes(p.id)} 
                               onCheckedChange={(checked) => checked ? setOrderBumpSelected([...orderBumpSelected, p.id]) : setOrderBumpSelected(orderBumpSelected.filter(id => id !== p.id))}
-                              className="data-[state=checked]:bg-[var(--primary-color)] data-[state=checked]:border-[var(--primary-color)]"
+                              className="data-[state=checked]:bg-[var(--primary-color)] data-[state=checked]:border-[var(--primary-color)] border-[var(--primary-color)]"
                               style={{ '--primary-color': config.primaryColor } as React.CSSProperties}
                             />
                             <span className="text-sm font-medium" style={{ color: "#000000" }}>{t.addToOrder}!</span>
