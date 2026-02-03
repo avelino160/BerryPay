@@ -888,10 +888,10 @@ export default function CheckoutEditor() {
 
                   <div className="p-4 space-y-4">
                     <div className="space-y-1">
-                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Seu email</label>
+                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.emailLabel}</label>
                       <input 
                         type="email"
-                        placeholder="Digite o e-mail para receber sua compra"
+                        placeholder={t.emailPlaceholder}
                         className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -904,10 +904,10 @@ export default function CheckoutEditor() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Confirme seu email</label>
+                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.confirmEmailLabel}</label>
                       <input 
                         type="email"
-                        placeholder="Digite seu e-mail novamente"
+                        placeholder={t.confirmEmailPlaceholder}
                         className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -920,10 +920,10 @@ export default function CheckoutEditor() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{config.showSurname ? "Nome" : "Nome completo"}</label>
+                      <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{config.showSurname ? t.nameLabel : t.fullNameLabel}</label>
                       <input 
                         type="text"
-                        placeholder={config.showSurname ? "Seu primeiro nome" : "Digite seu nome completo"}
+                        placeholder={config.showSurname ? t.namePlaceholder : t.fullNamePlaceholder}
                         className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                         style={{ 
                           backgroundColor: config.backgroundColor, 
@@ -938,10 +938,10 @@ export default function CheckoutEditor() {
                     </div>
                     {config.showSurname && (
                       <div className="space-y-1">
-                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Sobrenome</label>
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.surnameLabel}</label>
                         <input 
                           type="text"
-                          placeholder="Digite seu sobrenome"
+                          placeholder={t.surnamePlaceholder}
                           className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                           style={{ 
                             backgroundColor: config.backgroundColor, 
@@ -956,10 +956,10 @@ export default function CheckoutEditor() {
                     )}
                     {config.showCpf && (
                       <div className="space-y-1">
-                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CPF</label>
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.cpfLabel}</label>
                         <input 
                           type="text"
-                          placeholder="000.000.000-00"
+                          placeholder={t.cpfPlaceholder}
                           className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                           style={{ 
                             backgroundColor: config.backgroundColor, 
@@ -974,10 +974,10 @@ export default function CheckoutEditor() {
                     )}
                     {config.showCnpj && (
                       <div className="space-y-1">
-                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CNPJ</label>
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.cnpjLabel}</label>
                         <input 
                           type="text"
-                          placeholder="00.000.000/0000-00"
+                          placeholder={t.cnpjPlaceholder}
                           className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                           style={{ 
                             backgroundColor: config.backgroundColor, 
@@ -992,7 +992,7 @@ export default function CheckoutEditor() {
                     )}
                     {config.showPhone && (
                       <div className="space-y-1">
-                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Celular</label>
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.phoneLabel}</label>
                         <PhoneInput
                           country={'br'}
                           enableSearch={true}
@@ -1015,17 +1015,17 @@ export default function CheckoutEditor() {
                             backgroundColor: '#ffffff',
                             color: '#000000'
                           }}
-                          placeholder="(00) 00000-0000"
+                          placeholder={t.phonePlaceholder}
                         />
                       </div>
                     )}
                     {config.showAddress && (
                       <>
                         <div className="space-y-1">
-                          <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>CEP</label>
+                          <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.zipLabel}</label>
                           <input 
                             type="text"
-                            placeholder="00000-000"
+                            placeholder={t.zipPlaceholder}
                             className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                             style={{ 
                               backgroundColor: config.backgroundColor, 
@@ -1039,10 +1039,10 @@ export default function CheckoutEditor() {
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                           <div className="col-span-2 space-y-1">
-                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Rua / Logradouro</label>
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.streetLabel}</label>
                             <input 
                               type="text"
-                              placeholder="Nome da rua"
+                              placeholder={t.streetPlaceholder}
                               className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                               style={{ 
                                 backgroundColor: config.backgroundColor, 
@@ -1055,10 +1055,10 @@ export default function CheckoutEditor() {
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>Nº</label>
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.numberLabel}</label>
                             <input 
                               type="text"
-                              placeholder="123"
+                              placeholder={t.numberPlaceholder}
                               className="w-full h-11 px-3 rounded-md border border-gray-300 flex items-center text-sm focus:outline-none focus:ring-1 transition-all placeholder:text-gray-400"
                               style={{ 
                                 backgroundColor: config.backgroundColor, 
@@ -1079,7 +1079,7 @@ export default function CheckoutEditor() {
                     <div className="p-4 space-y-4">
                       <div className="flex items-center gap-2">
                         <Star className="w-4 h-4" style={{ fill: config.primaryColor, color: config.primaryColor }} />
-                        <span className="font-bold text-sm" style={{ color: config.textColor }}>Ofertas exclusivas para você:</span>
+                        <span className="font-bold text-sm" style={{ color: config.textColor }}>{t.exclusiveOffer}:</span>
                       </div>
                       {orderBumpProducts.map(p => (
                         <div key={p.id} className="rounded-lg overflow-hidden border-2" style={{ borderColor: config.primaryColor, backgroundColor: config.highlightColor }}>
@@ -1093,7 +1093,7 @@ export default function CheckoutEditor() {
                             )}
                             <div className="flex-1">
                               <h4 className="text-[17px] font-medium" style={{ color: config.textColor }}>{p.name}</h4>
-                              <p className="mt-0.5 line-clamp-1 text-[13px]" style={{ color: `${config.textColor}99` }}>{p.description || 'Produto adicional'}</p>
+                              <p className="mt-0.5 line-clamp-1 text-[13px]" style={{ color: `${config.textColor}99` }}>{p.description || t.additionalProduct}</p>
                               <div className="mt-1 font-bold text-sm" style={{ color: config.primaryColor }}>
                                 + {(p.price / 100).toFixed(2).replace('.', ',')} US$
                               </div>
@@ -1119,7 +1119,7 @@ export default function CheckoutEditor() {
                               } as React.CSSProperties}
                               data-testid={`checkbox-order-bump-preview-${p.id}`} 
                             />
-                            <span className="text-sm font-medium" style={{ color: "#000000" }}>Quero comprar também!</span>
+                            <span className="text-sm font-medium" style={{ color: "#000000" }}>{t.addToOrder}!</span>
                           </label>
                         </div>
                       ))}
@@ -1134,9 +1134,9 @@ export default function CheckoutEditor() {
                     </div>
                     <div className="p-4 space-y-3">
                       <div className="pt-4">
-                        <h3 className="text-sm mb-3 font-normal" style={{ color: config.textColor }}>Detalhes da compra</h3>
+                        <h3 className="text-sm mb-3 font-normal" style={{ color: config.textColor }}>{t.securePayment}</h3>
                         <div className="flex justify-between items-center text-xs mb-2">
-                          <span style={{ color: `${config.textColor}99` }}>{selectedProduct?.name || 'Produto Principal'}</span>
+                          <span style={{ color: `${config.textColor}99` }}>{selectedProduct?.name || t.additionalProduct}</span>
                           <span className="font-medium" style={{ color: config.textColor }}>{selectedProduct ? (selectedProduct.price / 100).toFixed(2).replace('.', ',') : '0,00'} US$</span>
                         </div>
                         {orderBumpProducts.filter(p => orderBumpSelected.includes(p.id)).map(p => (
@@ -1146,7 +1146,7 @@ export default function CheckoutEditor() {
                           </div>
                         ))}
                         <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-                          <span className="font-bold text-xs" style={{ color: config.textColor }}>Total</span>
+                          <span className="font-bold text-xs" style={{ color: config.textColor }}>{t.total}</span>
                           <span className="font-bold text-lg" style={{ color: config.primaryColor }}>
                             {(() => {
                               const productPrice = selectedProduct?.price || 0;
@@ -1165,7 +1165,7 @@ export default function CheckoutEditor() {
                             '--tw-ring-color': config.primaryColor,
                           } as React.CSSProperties}
                         >
-                          {config.payButtonText}
+                          {t.buyNow}
                         </Button>
                       </div>
                     </div>
@@ -1174,26 +1174,26 @@ export default function CheckoutEditor() {
               </div>
 
                   <div className={device === 'mobile' ? 'space-y-3' : 'space-y-3'}>
-                    {(config.testimonials || []).map((t) => (
-                      <div key={t.id} className="rounded-xl border border-gray-200 p-6 shadow-sm" style={{ backgroundColor: config.backgroundColor }}>
+                    {(config.testimonials || []).map((tItem) => (
+                      <div key={tItem.id} className="rounded-xl border border-gray-200 p-6 shadow-sm" style={{ backgroundColor: config.backgroundColor }}>
                         <div className="flex flex-col items-center text-center">
                           <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-white shadow-md" style={{ backgroundColor: config.backgroundColor }}>
-                            {t.imageUrl ? (
-                              <img src={t.imageUrl} alt="" className="w-full h-full object-cover" />
+                            {tItem.imageUrl ? (
+                              <img src={tItem.imageUrl} alt="" className="w-full h-full object-cover" />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center font-bold text-xl" style={{ color: `${config.textColor}66` }}>
-                                {t.name.charAt(0)}
+                                {tItem.name.charAt(0)}
                               </div>
                             )}
                           </div>
-                          <h4 className="font-bold text-lg mb-1" style={{ color: config.textColor }}>{t.name}</h4>
+                          <h4 className="font-bold text-lg mb-1" style={{ color: config.textColor }}>{tItem.name}</h4>
                           <div className="flex gap-1 mb-4">
-                            {[...Array(t.rating)].map((_, i) => (
+                            {[...Array(tItem.rating)].map((_, i) => (
                               <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                             ))}
                           </div>
                           <p className="text-sm font-medium leading-relaxed italic" style={{ color: `${config.textColor}cc` }}>
-                            "{t.text.replace(/^["']|["']$/g, '')}"
+                            "{tItem.text.replace(/^["']|["']$/g, '')}"
                           </p>
                         </div>
                       </div>
