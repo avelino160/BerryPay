@@ -296,15 +296,15 @@ export default function CheckoutEditor() {
         <Tabs defaultValue="geral" className="flex-1 flex flex-col overflow-hidden">
             <div className="px-4 pt-4">
             <TabsList className="w-full bg-zinc-900/50 border border-zinc-800 p-1">
-              <TabsTrigger value="geral" className="flex-1 text-xs data-[state=active]:bg-zinc-800">{t.backToHome.includes('Voltar') ? 'Geral' : t.backToHome.includes('Back') ? 'General' : 'General'}</TabsTrigger>
-              <TabsTrigger value="testimonial" className="flex-1 text-xs data-[state=active]:bg-zinc-800">{t.backToHome.includes('Voltar') ? 'Depoimento' : t.backToHome.includes('Back') ? 'Testimonial' : 'Testimonio'}</TabsTrigger>
-              <TabsTrigger value="visual" className="flex-1 text-xs data-[state=active]:bg-zinc-800">{t.backToHome.includes('Voltar') ? 'Visual' : 'Visual'}</TabsTrigger>
+              <TabsTrigger value="geral" className="flex-1 text-xs data-[state=active]:bg-zinc-800">Geral</TabsTrigger>
+              <TabsTrigger value="testimonial" className="flex-1 text-xs data-[state=active]:bg-zinc-800">Depoimento</TabsTrigger>
+              <TabsTrigger value="visual" className="flex-1 text-xs data-[state=active]:bg-zinc-800">Visual</TabsTrigger>
             </TabsList>
           </div>
 
           <TabsContent value="geral" className="flex-1 overflow-y-auto p-4 space-y-4">
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Nome do Checkout *' : t.backToHome.includes('Back') ? 'Checkout Name *' : 'Nombre del Checkout *'}</Label>
+              <Label className="text-xs text-zinc-400">Nome do Checkout *</Label>
               <Input 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -314,8 +314,24 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400 font-bold uppercase">{t.backToHome.includes('Voltar') ? 'Opções de Exibição' : t.backToHome.includes('Back') ? 'Display Options' : 'Opciones de Visualización'}</Label>
+              <Label className="text-xs text-zinc-400 font-bold uppercase">Opções de Exibição</Label>
               <div className="flex flex-col gap-2">
+                <div className="space-y-2 mb-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
+                  <Label className="text-xs text-zinc-400">Idioma Padrão</Label>
+                  <Select 
+                    value={config.checkoutLanguage || "pt"} 
+                    onValueChange={(value: "pt" | "en" | "es") => setConfig({...config, checkoutLanguage: value})}
+                  >
+                    <SelectTrigger className="bg-zinc-950 border-zinc-800 h-9 text-sm" data-testid="select-checkout-language">
+                      <SelectValue placeholder="Selecione um idioma" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-zinc-900 border-zinc-800">
+                      <SelectItem value="pt">Português</SelectItem>
+                      <SelectItem value="en">English</SelectItem>
+                      <SelectItem value="es">Español</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
                     id="showChangeCountry"
@@ -323,7 +339,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showChangeCountry: !!checked})}
                     data-testid="checkbox-show-change-country"
                   />
-                  <Label htmlFor="showChangeCountry" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Seletor de Idioma' : t.backToHome.includes('Back') ? 'Show Language Selector' : 'Mostrar Selector de Idioma'}</Label>
+                  <Label htmlFor="showChangeCountry" className="text-sm text-white cursor-pointer">Mostrar Seletor de Idioma</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -332,7 +348,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showTimer: !!checked})}
                     data-testid="checkbox-show-timer"
                   />
-                  <Label htmlFor="showTimer" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Timer de Oferta' : t.backToHome.includes('Back') ? 'Show Offer Timer' : 'Mostrar Temporizador de Oferta'}</Label>
+                  <Label htmlFor="showTimer" className="text-sm text-white cursor-pointer">Mostrar Timer de Oferta</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -341,7 +357,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showPhone: !!checked})}
                     data-testid="checkbox-show-phone"
                   />
-                  <Label htmlFor="showPhone" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Campo de Celular' : t.backToHome.includes('Back') ? 'Show Phone Field' : 'Mostrar Campo de Celular'}</Label>
+                  <Label htmlFor="showPhone" className="text-sm text-white cursor-pointer">Mostrar Campo de Celular</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -350,7 +366,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showSurname: !!checked})}
                     data-testid="checkbox-show-surname"
                   />
-                  <Label htmlFor="showSurname" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Campo de Sobrenome' : t.backToHome.includes('Back') ? 'Show Last Name Field' : 'Mostrar Campo de Apellido'}</Label>
+                  <Label htmlFor="showSurname" className="text-sm text-white cursor-pointer">Mostrar Campo de Sobrenome</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -359,7 +375,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showCpf: !!checked})}
                     data-testid="checkbox-show-cpf"
                   />
-                  <Label htmlFor="showCpf" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Campo de CPF' : t.backToHome.includes('Back') ? 'Show CPF Field' : 'Mostrar Campo de CPF'}</Label>
+                  <Label htmlFor="showCpf" className="text-sm text-white cursor-pointer">Mostrar Campo de CPF</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -368,7 +384,7 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showCnpj: !!checked})}
                     data-testid="checkbox-show-cnpj"
                   />
-                  <Label htmlFor="showCnpj" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Campo de CNPJ' : t.backToHome.includes('Back') ? 'Show CNPJ Field' : 'Mostrar Campo de CNPJ'}</Label>
+                  <Label htmlFor="showCnpj" className="text-sm text-white cursor-pointer">Mostrar Campo de CNPJ</Label>
                 </div>
                 <div className="flex items-center gap-2 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
                   <Checkbox 
@@ -377,16 +393,16 @@ export default function CheckoutEditor() {
                     onCheckedChange={(checked) => setConfig({...config, showAddress: !!checked})}
                     data-testid="checkbox-show-address"
                   />
-                  <Label htmlFor="showAddress" className="text-sm text-white cursor-pointer">{t.backToHome.includes('Voltar') ? 'Mostrar Campo de Endereço' : t.backToHome.includes('Back') ? 'Show Address Field' : 'Mostrar Campo de Dirección'}</Label>
+                  <Label htmlFor="showAddress" className="text-sm text-white cursor-pointer">Mostrar Campo de Endereço</Label>
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Produto Principal *' : t.backToHome.includes('Back') ? 'Main Product *' : 'Producto Principal *'}</Label>
+              <Label className="text-xs text-zinc-400">Produto Principal *</Label>
               <Select value={productId} onValueChange={setProductId}>
                 <SelectTrigger className="bg-zinc-900/50 border-zinc-800 h-9 text-sm" data-testid="select-product">
-                  <SelectValue placeholder={t.backToHome.includes('Voltar') ? 'Selecione um produto' : t.backToHome.includes('Back') ? 'Select a product' : 'Seleccione un producto'} />
+                  <SelectValue placeholder="Selecione um produto" />
                 </SelectTrigger>
                 <SelectContent className="bg-zinc-900 border-zinc-800">
                   {products?.map((p) => (
@@ -397,7 +413,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400 font-bold uppercase">{t.backToHome.includes('Voltar') ? 'Upload de Banner (Hero)' : t.backToHome.includes('Back') ? 'Upload Banner (Hero)' : 'Subir Banner (Hero)'}</Label>
+              <Label className="text-xs text-zinc-400 font-bold uppercase">Upload de Banner (Hero)</Label>
               <div className="p-4 border-2 border-dashed border-zinc-700 rounded-xl bg-zinc-900/30 hover:bg-zinc-900/50 transition-colors">
                 <Input 
                   type="file"
@@ -481,7 +497,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Selecione produtos para upsell:' : t.backToHome.includes('Back') ? 'Select products for upsell:' : 'Seleccione productos para upsell:'}</Label>
+              <Label className="text-xs text-zinc-400">Selecione produtos para upsell:</Label>
               <div className="space-y-2 max-h-[200px] overflow-y-auto p-1">
                 {products?.filter(p => p.id.toString() !== productId).map(p => (
                   <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
@@ -500,7 +516,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.youMayAlsoLike}:</Label>
+              <Label className="text-xs text-zinc-400">Você também pode gostar:</Label>
               <div className="space-y-2 max-h-[200px] overflow-y-auto p-1">
                 {products?.filter(p => p.id.toString() !== productId).map(p => (
                   <div key={p.id} className="flex items-center gap-3 p-3 bg-zinc-900/50 border border-zinc-800 rounded-lg">
@@ -519,15 +535,15 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded-lg space-y-2 mt-4">
-              <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">{t.backToHome.includes('Voltar') ? 'Direitos Autorais' : 'Copyright'}</Label>
+              <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Direitos Autorais</Label>
               <div className="text-zinc-500 text-xs italic">
-                BerryPay © 2026. {t.backToHome.includes('Voltar') ? 'Todos os direitos reservados.' : t.backToHome.includes('Back') ? 'All rights reserved.' : 'Todos los derechos reservados.'}
+                BerryPay © 2026. Todos os direitos reservados.
               </div>
             </div>
 
             {checkout?.publicUrl && (
               <div className="bg-zinc-900/50 border border-zinc-800 p-3 rounded-lg space-y-2 mt-4">
-                <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">{t.backToHome.includes('Voltar') ? 'Link Público' : 'Public Link'}</Label>
+                <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Link Público</Label>
                 <div className="flex gap-2">
                   <Input 
                     readOnly 
@@ -540,7 +556,7 @@ export default function CheckoutEditor() {
                     className="h-8 w-8 border-zinc-800"
                     onClick={() => {
                       navigator.clipboard.writeText(checkout.publicUrl!);
-                      toast({ title: t.backToHome.includes('Voltar') ? "Copiado!" : "Copied!" });
+                      toast({ title: "Copiado!" });
                     }}
                     data-testid="button-copy-url"
                   >
@@ -556,13 +572,13 @@ export default function CheckoutEditor() {
               disabled={createMutation.isPending || updateMutation.isPending}
               data-testid="button-save"
             >
-              <Save className="w-4 h-4 mr-2" /> {isNew ? (t.backToHome.includes('Voltar') ? "Criar Checkout" : "Create Checkout") : (t.backToHome.includes('Voltar') ? "Salvar Alterações" : "Save Changes")}
+              <Save className="w-4 h-4 mr-2" /> {isNew ? "Criar Checkout" : "Salvar Alterações"}
             </Button>
           </TabsContent>
 
           <TabsContent value="visual" className="flex-1 overflow-y-auto p-4 space-y-4">
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Cor do Timer' : t.backToHome.includes('Back') ? 'Timer Color' : 'Color del Temporizador'}</Label>
+              <Label className="text-xs text-zinc-400">Cor do Timer</Label>
               <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
                 <ColorPicker 
                   value={config.timerColor} 
@@ -578,7 +594,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Cor Principal (Botões e Destaques)' : t.backToHome.includes('Back') ? 'Primary Color (Buttons and Highlights)' : 'Color Principal (Botones y Destacados)'}</Label>
+              <Label className="text-xs text-zinc-400">Cor Principal (Botões e Destaques)</Label>
               <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
                 <ColorPicker 
                   value={config.primaryColor} 
@@ -594,7 +610,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Cor de Fundo' : t.backToHome.includes('Back') ? 'Background Color' : 'Color de Fondo'}</Label>
+              <Label className="text-xs text-zinc-400">Cor de Fundo</Label>
               <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
                 <ColorPicker 
                   value={config.backgroundColor} 
@@ -610,7 +626,7 @@ export default function CheckoutEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-zinc-400">{t.backToHome.includes('Voltar') ? 'Cor do Texto' : t.backToHome.includes('Back') ? 'Text Color' : 'Color del Texto'}</Label>
+              <Label className="text-xs text-zinc-400">Cor do Texto</Label>
               <div className="p-2 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden flex justify-center">
                 <ColorPicker 
                   value={config.textColor} 
@@ -628,7 +644,7 @@ export default function CheckoutEditor() {
 
           <TabsContent value="testimonial" className="flex-1 overflow-y-auto p-4 space-y-6">
             <div className="flex items-center justify-between">
-              <Label className="text-xs text-zinc-400 font-bold uppercase tracking-tight">{t.backToHome.includes('Voltar') ? 'Depoimentos' : t.backToHome.includes('Back') ? 'Testimonials' : 'Testimonios'}</Label>
+              <Label className="text-xs text-zinc-400 font-bold uppercase tracking-tight">Depoimentos</Label>
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -636,21 +652,21 @@ export default function CheckoutEditor() {
                 disabled={(config.testimonials || []).length >= 3}
                 onClick={() => {
                   if ((config.testimonials || []).length >= 3) {
-                    toast({ title: t.backToHome.includes('Voltar') ? "Limite atingido" : "Limit reached", description: t.backToHome.includes('Voltar') ? "O máximo é de 3 depoimentos" : "Maximum is 3 testimonials", variant: "destructive" });
+                    toast({ title: "Limite atingido", description: "O máximo é de 3 depoimentos", variant: "destructive" });
                     return;
                   }
                   const newId = Math.random().toString(36).substring(2, 9);
                   const newList = [...(config.testimonials || []), {
                     id: newId,
-                    name: t.backToHome.includes('Voltar') ? "Novo Cliente" : t.backToHome.includes('Back') ? "New Customer" : "Nuevo Cliente",
+                    name: "Novo Cliente",
                     imageUrl: "",
                     rating: 5,
-                    text: t.backToHome.includes('Voltar') ? "Escreva aqui o depoimento..." : t.backToHome.includes('Back') ? "Write testimonial here..." : "Escriba aquí el testimonio..."
+                    text: "Escreva aqui o depoimento..."
                   }];
                   setConfig({...config, testimonials: newList});
                 }}
               >
-                <Plus className="w-3 h-3 mr-1" /> {t.backToHome.includes('Voltar') ? 'Adicionar Depoimento' : t.backToHome.includes('Back') ? 'Add Testimonial' : 'Agregar Testimonio'}
+                <Plus className="w-3 h-3 mr-1" /> Adicionar Depoimento
               </Button>
             </div>
 
@@ -670,7 +686,7 @@ export default function CheckoutEditor() {
                   </Button>
 
                   <div className="space-y-2">
-                    <Label className="text-[10px] text-zinc-500 uppercase font-bold">{t.backToHome.includes('Voltar') ? 'Foto do Cliente' : t.backToHome.includes('Back') ? 'Customer Photo' : 'Foto del Cliente'}</Label>
+                    <Label className="text-[10px] text-zinc-500 uppercase font-bold">Foto do Cliente</Label>
                     <div className="flex flex-col gap-2">
                       <div className="flex gap-3 items-center">
                         <div className="w-12 h-12 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden flex-shrink-0">
@@ -712,7 +728,7 @@ export default function CheckoutEditor() {
                                     // @ts-ignore
                                     newList[index].uploadProgress = null;
                                     setConfig({...config, testimonials: newList});
-                                    toast({ title: t.backToHome.includes('Voltar') ? "Sucesso" : "Success", description: t.backToHome.includes('Voltar') ? "Imagem enviada!" : "Image uploaded!" });
+                                    toast({ title: "Sucesso", description: "Imagem enviada!" });
                                   } catch (err) {
                                     toast({ title: "Erro", description: "Erro ao processar resposta", variant: "destructive" });
                                   }
@@ -731,7 +747,7 @@ export default function CheckoutEditor() {
                       {tItem.uploadProgress !== undefined && tItem.uploadProgress !== null && (
                         <div className="space-y-1">
                           <div className="flex justify-between text-[8px] text-zinc-500 uppercase font-bold">
-                            <span>{t.backToHome.includes('Voltar') ? 'Enviando foto...' : 'Uploading photo...'}</span>
+                            <span>Enviando foto...</span>
                             {/* @ts-ignore */}
                             <span>{tItem.uploadProgress}%</span>
                           </div>
@@ -749,7 +765,7 @@ export default function CheckoutEditor() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500 uppercase font-bold">{t.backToHome.includes('Voltar') ? 'Nome' : 'Name'}</Label>
+                      <Label className="text-[10px] text-zinc-500 uppercase font-bold">Nome</Label>
                       <Input 
                         value={tItem.name}
                         onChange={(e) => {
@@ -761,7 +777,7 @@ export default function CheckoutEditor() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500 uppercase font-bold">{t.backToHome.includes('Voltar') ? 'Avaliação (1-5)' : 'Rating (1-5)'}</Label>
+                      <Label className="text-[10px] text-zinc-500 uppercase font-bold">Avaliação (1-5)</Label>
                       <Input 
                         type="number"
                         min={1}
@@ -777,10 +793,22 @@ export default function CheckoutEditor() {
                     </div>
                   </div>
 
-                  <div className="space-y-1">
-                    <Label className="text-[10px] text-zinc-500 uppercase font-bold">{t.backToHome.includes('Voltar') ? 'Depoimento' : 'Testimonial'}</Label>
+                  <div className="space-y-2">
+                    <Label className="text-[10px] text-zinc-500 uppercase font-bold">Depoimento</Label>
                     <Textarea 
                       value={tItem.text}
+                      onChange={(e) => {
+                        const newList = [...config.testimonials];
+                        newList[index].text = e.target.value;
+                        setConfig({...config, testimonials: newList});
+                      }}
+                      className="bg-zinc-950 border-zinc-800 h-20 text-xs resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </TabsContent>
                       onChange={(e) => {
                         const newList = [...config.testimonials];
                         newList[index].text = e.target.value;
