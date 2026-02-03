@@ -684,6 +684,24 @@ export default function CheckoutEditor() {
                         <PhoneInput country={'br'} inputStyle={{ width: '100%', height: '44px', backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db', fontSize: '14px' }} containerStyle={{ width: '100%' }} />
                       </div>
                     )}
+                    {config.showAddress && (
+                      <div className="space-y-4 pt-2">
+                        <div className="space-y-1">
+                          <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.zipLabel}</label>
+                          <input type="text" placeholder={t.zipPlaceholder} className="w-full h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all" style={{ backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db' }} />
+                        </div>
+                        <div className="grid grid-cols-3 gap-3">
+                          <div className="col-span-2 space-y-1">
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.streetLabel}</label>
+                            <input type="text" placeholder={t.streetPlaceholder} className="w-full h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all" style={{ backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db' }} />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.numberLabel}</label>
+                            <input type="text" placeholder={t.numberPlaceholder} className="w-full h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all" style={{ backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db' }} />
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {orderBumpProducts.length > 0 && (
