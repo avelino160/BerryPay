@@ -678,6 +678,12 @@ export default function CheckoutEditor() {
                         <input type="text" placeholder={t.cpfPlaceholder} className="w-full h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all" style={{ backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db' }} />
                       </div>
                     )}
+                    {config.showCnpj && (
+                      <div className="space-y-1">
+                        <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.cnpjLabel}</label>
+                        <input type="text" placeholder={t.cnpjPlaceholder} className="w-full h-11 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-1 transition-all" style={{ backgroundColor: config.backgroundColor, color: config.textColor, borderColor: '#d1d5db' }} />
+                      </div>
+                    )}
                     {config.showPhone && (
                       <div className="space-y-1">
                         <label className="block text-[11px] tracking-tight font-normal" style={{ color: config.textColor }}>{t.phoneLabel}</label>
