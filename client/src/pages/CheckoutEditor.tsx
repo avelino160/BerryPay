@@ -893,9 +893,9 @@ export default function CheckoutEditor() {
                           </div>
                         </SelectTrigger>
                         <SelectContent className="bg-white border-gray-200">
-                          <SelectItem value="pt" className="text-xs">Português (BR)</SelectItem>
-                          <SelectItem value="en" className="text-xs">English (US)</SelectItem>
-                          <SelectItem value="es" className="text-xs">Español (ES)</SelectItem>
+                          <SelectItem value="pt" className="text-xs text-black">Português (BR)</SelectItem>
+                          <SelectItem value="en" className="text-xs text-black">English (US)</SelectItem>
+                          <SelectItem value="es" className="text-xs text-black">Español (ES)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
