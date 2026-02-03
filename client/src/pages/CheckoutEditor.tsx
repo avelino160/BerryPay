@@ -273,7 +273,7 @@ export default function CheckoutEditor() {
   return (
     <div className="flex h-screen bg-[#09090b] overflow-hidden">
       <div className="w-[420px] flex flex-col border-r border-zinc-800 bg-[#0c0c0e]">
-        <div className="p-4 border-b border-zinc-800 flex items-center justify-between">
+        <div className="p-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={() => setLocation("/checkouts")} className="h-8 w-8" data-testid="button-back">
               <ArrowLeft className="h-4 w-4" />
