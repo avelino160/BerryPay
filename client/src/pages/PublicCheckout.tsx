@@ -48,6 +48,7 @@ const defaultConfig: CheckoutConfig = {
   showSurname: false,
   showCnpj: false,
   showAddress: false,
+  checkoutLanguage: "pt",
 };
 
 export default function PublicCheckout() {
@@ -296,7 +297,7 @@ export default function PublicCheckout() {
             {formatTime(timerSeconds)}
           </span>
           <Timer className="w-10 h-10 sm:w-8 sm:h-8 animate-pulse shrink-0" />
-          <span className="tracking-tight font-normal text-[12px] lg:text-[17px] leading-tight" data-testid="timer-text">{config.timerText}</span>
+          <span className="tracking-tight font-normal text-[12px] sm:text-[17px] leading-tight" data-testid="timer-text">{config.timerText}</span>
         </div>
       )}
 
