@@ -26,10 +26,9 @@ Preferred communication style: Simple, everyday language.
 - **Password Hashing**: bcryptjs
 
 ### Data Layer
-- **Database**: PostgreSQL (required via DATABASE_URL environment variable)
-- **Schema Location**: `shared/schema.ts` - defines users, products, checkouts, settings, and sales tables
-- **Migrations**: Drizzle Kit for schema migrations (`db:push` command)
-- **Validation**: Zod schemas generated from Drizzle schemas via drizzle-zod
+- **Database**: PostgreSQL (Supabase/Neon) - configured via `DATABASE_URL` environment variable.
+- **Migration Strategy**: The project uses `db:push` to synchronize the Drizzle schema directly with the connected PostgreSQL database.
+- **Decision**: The user chose to use Supabase as the primary database while maintaining the project on the Replit Free tier.
 
 ### API Design
 - **Route Definitions**: Centralized in `shared/routes.ts` with type-safe request/response schemas
