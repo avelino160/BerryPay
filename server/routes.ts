@@ -32,11 +32,11 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/objects-storage/*", async (req: any, res) => {
+  app.get("/objects-storage/(.*)", async (req: any, res) => {
     try {
       const { ObjectStorageService } = await import("./replit_integrations/object_storage/objectStorage");
       const objectStorageService = new ObjectStorageService();
-      // Combine path parts to get full key
+      // Use req.params[0] with (.*) for capture
       const objectPath = req.params[0] || "";
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
