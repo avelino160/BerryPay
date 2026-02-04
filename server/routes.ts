@@ -35,6 +35,8 @@ export async function registerRoutes(
   app.get("/objects-storage/:path*", async (req, res) => {
     try {
       const objectStorageService = new (await import("./replit_integrations/object_storage/objectStorage")).ObjectStorageService();
+      // In newer path-to-regexp/express versions, '*' might be captured in req.params[0]
+      // and :path will capture the first segment. Let's handle both.
       const objectPath = req.params.path + (req.params[0] || "");
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
