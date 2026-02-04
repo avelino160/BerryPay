@@ -8,10 +8,15 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 
+import { registerObjectStorageRoutes } from "./replit_integrations/object_storage/routes";
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // Register object storage routes
+  registerObjectStorageRoutes(app);
+
   // Setup upload directory
   const uploadDir = path.join(process.cwd(), "public", "uploads");
   if (!fs.existsSync(uploadDir)) {
