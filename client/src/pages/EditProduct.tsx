@@ -59,7 +59,7 @@ export default function EditProduct() {
     setImagePreview(URL.createObjectURL(file));
     const result = await uploadFile(file);
     if (result) {
-      setFormData(prev => ({...prev, imageUrl: result.objectPath}));
+      setFormData(prev => ({...prev, imageUrl: `/objects-storage/${result.objectPath.replace(/^\//, '')}`}));
       toast({ title: "Imagem carregada", description: "A imagem foi salva com sucesso!" });
     } else {
       setImagePreview(formData.imageUrl);

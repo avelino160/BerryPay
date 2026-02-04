@@ -32,10 +32,10 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/objects-storage/*splat", async (req, res) => {
+  app.get("/objects-storage/*", async (req, res) => {
     try {
       const objectStorageService = new (await import("./replit_integrations/object_storage/objectStorage")).ObjectStorageService();
-      const objectPath = (req.params as any).splat || "";
+      const objectPath = req.params[0] || "";
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
@@ -65,6 +65,10 @@ export async function registerRoutes(
   app.post("/api/upload", async (req, res) => {
     try {
       const objectStorageService = new (await import("./replit_integrations/object_storage/objectStorage")).ObjectStorageService();
+      
+      // We expect the frontend to have already requested a URL and uploaded the file
+      // This endpoint now just confirms or handles any needed server-side logic
+      // But for a simple direct upload from server if needed:
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
       const objectPath = objectStorageService.normalizeObjectEntityPath(uploadURL);
 
