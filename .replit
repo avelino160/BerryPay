@@ -40,3 +40,9 @@ waitForPort = 5000
 
 [agent]
 integrations = ["javascript_object_storage:2.0.0"]
+
+[userenv]
+
+[userenv.shared]
+SUPABASE_URL = "https://dozyujjqsxvxgjsgayia.supabase.co"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvenl1ampxc3h2eGdqc2dheWlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyMTY4NDAsImV4cCI6MjA4NTc5Mjg0MH0.q85p274YvzFQSBMjfiozVpYCnhohU8eBABRiJeTr69o"
