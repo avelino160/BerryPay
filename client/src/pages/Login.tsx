@@ -133,15 +133,20 @@ export default function Login() {
 
         </div>
 
-        <div className="mt-4 bg-[#18181b]/60 backdrop-blur-xl p-4 rounded-xl flex items-center justify-center gap-1 ring-0 border-none outline-none">
-          <p className="text-sm text-zinc-400">Não tem conta?</p>
-          <Link 
-            to="/register"
-            className="text-sm text-purple-500 hover:text-purple-400 font-medium transition-colors"
-            data-testid="link-criar-agora"
-          >
-            Criar agora
-          </Link>
+        <div className="mt-4 bg-[#18181b]/60 backdrop-blur-xl p-4 rounded-xl flex flex-col items-center justify-center gap-2 ring-0 border-none outline-none">
+          <div className="flex items-center gap-1">
+            <p className="text-sm text-zinc-400">Não tem conta?</p>
+            <Link 
+              to="/register"
+              className="text-sm text-purple-500 hover:text-purple-400 font-medium transition-colors"
+              data-testid="link-criar-agora"
+            >
+              Criar agora
+            </Link>
+          </div>
+          <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-medium opacity-50">
+            Banco de dados conectado via Supabase
+          </p>
         </div>
         
         <p className="text-center text-xs text-zinc-600 mt-8">
