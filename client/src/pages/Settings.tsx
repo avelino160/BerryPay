@@ -55,6 +55,7 @@ export default function Settings() {
   const { data: settings, isLoading: isLoadingSettings } = useSettings();
   const updateSettings = useUpdateSettings();
   const { toast } = useToast();
+  const [metricsSubTab, setMetricsSubTab] = useState("pixel");
 
   const { data: usersList, isLoading: isLoadingUsers } = useQuery<any[]>({
     queryKey: ["/api/users"],
@@ -265,67 +266,98 @@ export default function Settings() {
 
   const renderMetricas = () => (
     <div className="max-w-4xl animate-in fade-in slide-in-from-bottom-2 duration-300">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <Card className="bg-[#18181b] border-zinc-800/60 shadow-lg">
-          <CardHeader className="border-b border-zinc-800/50">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 border border-blue-500/20">
-                <BarChart3 size={20} />
-              </div>
-              <div>
-                <CardTitle className="text-base text-white">Facebook Pixel</CardTitle>
-                <CardDescription className="text-xs text-zinc-500">Acompanhe suas conversões no Facebook</CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="pt-6 space-y-4">
-            <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Pixel ID</label>
-              <Input 
-                className="bg-zinc-900 border-zinc-800 text-sm h-11" 
-                value={form.facebookPixelId}
-                onChange={(e) => setForm({...form, facebookPixelId: e.target.value})}
-                placeholder="Ex: 123456789012345"
-              />
-            </div>
-            <div className="flex items-center gap-2 text-[10px] text-zinc-500">
-              <Shield className="w-3 h-3" />
-              Os eventos serão enviados automaticamente via API de Conversões.
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-[#18181b] border-zinc-800/60 shadow-lg">
-          <CardHeader className="border-b border-zinc-800/50">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 border border-emerald-500/20">
-                <BarChart3 size={20} />
-              </div>
-              <div>
-                <CardTitle className="text-base text-white">UTMfy Connection</CardTitle>
-                <CardDescription className="text-xs text-zinc-500">Rastreamento avançado de origens</CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="pt-6 space-y-4">
-            <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">UTMfy Token</label>
-              <Input 
-                className="bg-zinc-900 border-zinc-800 text-sm h-11" 
-                value={form.utmfyToken}
-                onChange={(e) => setForm({...form, utmfyToken: e.target.value})}
-                placeholder="Insira seu token UTMfy"
-              />
-            </div>
-            <div className="flex items-center gap-2 text-[10px] text-zinc-500">
-              <History className="w-3 h-3" />
-              Conecte sua conta para sincronizar dados de rastreio.
-            </div>
-          </CardContent>
-        </Card>
+      <div className="flex items-center gap-2 mb-6 bg-zinc-900/50 p-1 rounded-xl border border-zinc-800/50 w-fit">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setMetricsSubTab("pixel")}
+          className={cn(
+            "h-9 px-4 rounded-lg text-xs font-bold transition-all duration-200",
+            metricsSubTab === "pixel" 
+              ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20" 
+              : "text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800/50"
+          )}
+        >
+          Facebook Pixel
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setMetricsSubTab("utmfy")}
+          className={cn(
+            "h-9 px-4 rounded-lg text-xs font-bold transition-all duration-200",
+            metricsSubTab === "utmfy" 
+              ? "bg-emerald-600 text-white shadow-lg shadow-emerald-900/20" 
+              : "text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800/50"
+          )}
+        >
+          UTMfy Connection
+        </Button>
       </div>
 
-      <div className="flex justify-end mb-8">
+      <div className="mb-8">
+        {metricsSubTab === "pixel" ? (
+          <Card className="bg-[#18181b] border-zinc-800/60 shadow-lg max-w-2xl">
+            <CardHeader className="border-b border-zinc-800/50">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 border border-blue-500/20">
+                  <BarChart3 size={20} />
+                </div>
+                <div>
+                  <CardTitle className="text-base text-white">Facebook Pixel</CardTitle>
+                  <CardDescription className="text-xs text-zinc-500">Acompanhe suas conversões no Facebook</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6 space-y-4">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Pixel ID</label>
+                <Input 
+                  className="bg-zinc-900 border-zinc-800 text-sm h-11" 
+                  value={form.facebookPixelId}
+                  onChange={(e) => setForm({...form, facebookPixelId: e.target.value})}
+                  placeholder="Ex: 123456789012345"
+                />
+              </div>
+              <div className="flex items-center gap-2 text-[10px] text-zinc-500">
+                <Shield className="w-3 h-3" />
+                Os eventos serão enviados automaticamente via API de Conversões.
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="bg-[#18181b] border-zinc-800/60 shadow-lg max-w-2xl">
+            <CardHeader className="border-b border-zinc-800/50">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 border border-emerald-500/20">
+                  <BarChart3 size={20} />
+                </div>
+                <div>
+                  <CardTitle className="text-base text-white">UTMfy Connection</CardTitle>
+                  <CardDescription className="text-xs text-zinc-500">Rastreamento avançado de origens</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6 space-y-4">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">UTMfy Token</label>
+                <Input 
+                  className="bg-zinc-900 border-zinc-800 text-sm h-11" 
+                  value={form.utmfyToken}
+                  onChange={(e) => setForm({...form, utmfyToken: e.target.value})}
+                  placeholder="Insira seu token UTMfy"
+                />
+              </div>
+              <div className="flex items-center gap-2 text-[10px] text-zinc-500">
+                <History className="w-3 h-3" />
+                Conecte sua conta para sincronizar dados de rastreio.
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+
+      <div className="flex justify-start mb-8">
         <Button 
           onClick={handleSave} 
           disabled={updateSettings.isPending}
@@ -339,7 +371,6 @@ export default function Settings() {
           Salvar Configurações de Métricas
         </Button>
       </div>
-
     </div>
   );
 
