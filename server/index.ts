@@ -74,7 +74,7 @@ app.use((req, res, next) => {
       return next(err);
     }
 
-    return res.status(status).json({ message });
+    res.status(status).json({ message });
   });
 
   // importantly only setup vite in development and after

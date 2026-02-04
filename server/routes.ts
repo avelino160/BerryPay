@@ -14,8 +14,34 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Register object storage routes
-  registerObjectStorageRoutes(app);
+  // registerObjectStorageRoutes(app);
+  
+  app.post("/api/uploads/request-url", async (req, res) => {
+    try {
+      const objectStorageService = new (await import("./replit_integrations/object_storage/objectStorage")).ObjectStorageService();
+      const { name, size, contentType } = req.body;
+      const objectKey = `public/${Date.now()}-${name}`;
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL(objectKey);
+      res.json({
+        uploadURL,
+        objectPath: `/${objectKey}`,
+        metadata: { name, size, contentType },
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to generate upload URL" });
+    }
+  });
+
+  app.get("/objects-storage/*", async (req, res) => {
+    try {
+      const objectStorageService = new (await import("./replit_integrations/object_storage/objectStorage")).ObjectStorageService();
+      const objectPath = req.path.substring("/objects-storage/".length);
+      const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
+      await objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      res.status(404).json({ error: "Object not found" });
+    }
+  });
 
   // Setup upload directory
   const uploadDir = path.join(process.cwd(), "public", "uploads");
@@ -42,9 +68,7 @@ export async function registerRoutes(
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
       const objectPath = objectStorageService.normalizeObjectEntityPath(uploadURL);
 
-      // Note: In a real app, we'd handle the actual upload here or via presigned URL
-      // For now, we'll keep the direct upload logic if needed, but the user wants Object Storage integration
-      res.json({ url: `/objects${objectPath}`, objectPath });
+      res.json({ url: `/objects-storage${objectPath}`, objectPath });
     } catch (err) {
       console.error("Upload error:", err);
       res.status(500).json({ message: "Internal server error during upload" });

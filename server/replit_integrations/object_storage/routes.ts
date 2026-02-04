@@ -68,9 +68,9 @@ export function registerObjectStorageRoutes(app: Express): void {
    * This serves files from object storage. For public files, no auth needed.
    * For protected files, add authentication middleware and ACL checks.
    */
-  app.get("/objects/*", async (req, res) => {
+  app.get("/objects-cdn/*", async (req, res) => {
     try {
-      const objectPath = req.params[0] || req.path.replace("/objects/", "");
+      const objectPath = req.path.substring("/objects-cdn/".length);
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
