@@ -329,7 +329,7 @@ export default function Settings() {
         <Button 
           onClick={handleSave} 
           disabled={updateSettings.isPending}
-          className="bg-purple-600 hover:bg-purple-500 text-white shadow-lg h-12 px-8"
+          className="bg-purple-600 hover:bg-purple-500 text-white shadow-lg h-12 px-8 border-0"
         >
           {updateSettings.isPending ? (
             <Loader2 className="w-4 h-4 mr-2 animate-spin" />
