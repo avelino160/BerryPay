@@ -33,7 +33,7 @@ export async function registerRoutes(
     }
   });
 
-  app.use("/objects-storage", async (req, res) => {
+  app.use("/objects-cdn", async (req, res) => {
     try {
       const { ObjectStorageService } = await import("./replit_integrations/object_storage/objectStorage");
       const objectStorageService = new ObjectStorageService();
@@ -46,8 +46,10 @@ export async function registerRoutes(
       }
 
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
+      if (!objectFile) return res.status(404).json({ error: "Object not found" });
       await objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
+      console.error("CDN Error:", error);
       res.status(404).json({ error: "Object not found" });
     }
   });

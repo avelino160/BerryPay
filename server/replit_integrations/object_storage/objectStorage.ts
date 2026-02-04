@@ -37,14 +37,18 @@ export class ObjectStorageService {
     }
   }
 
-  async getObjectEntityUploadURL(): Promise<string> {
+  async getObjectEntityUploadURL(name: string): Promise<string> {
     const objectId = randomUUID();
-    const filePath = `uploads/${objectId}`;
-    
-    // O Supabase não tem uma rota direta de 'signed put' tão simples quanto o GCS sem configuração extra,
-    // mas podemos gerar um upload token ou usar o cliente diretamente.
-    // Para simplificar no Fast Mode, vamos retornar o caminho pretendido.
+    const filePath = `public/${objectId}-${name}`;
     return filePath;
+  }
+
+  async getObjectEntityFile(objectPath: string) {
+    return await this.searchPublicObject(objectPath);
+  }
+
+  normalizeObjectEntityPath(path: string) {
+    return path.startsWith("/") ? path : `/${path}`;
   }
 
   async uploadBuffer(path: string, buffer: Buffer, contentType: string) {
