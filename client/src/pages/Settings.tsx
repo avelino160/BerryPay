@@ -340,26 +340,6 @@ export default function Settings() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <Card className="bg-[#18181b] border-zinc-800/60 p-6 flex flex-col items-center text-center">
-          <BarChart3 className="w-8 h-8 text-purple-500 mb-3" />
-          <h4 className="text-zinc-500 text-xs font-black uppercase tracking-widest mb-1">Conversão Total</h4>
-          <p className="text-2xl font-black text-white">4.2%</p>
-          <span className="text-[10px] text-emerald-500 font-bold mt-1">+0.8% este mês</span>
-        </Card>
-        <Card className="bg-[#18181b] border-zinc-800/60 p-6 flex flex-col items-center text-center">
-          <History className="w-8 h-8 text-blue-500 mb-3" />
-          <h4 className="text-zinc-500 text-xs font-black uppercase tracking-widest mb-1">Tempo Médio Pago</h4>
-          <p className="text-2xl font-black text-white">45s</p>
-          <span className="text-[10px] text-zinc-500 font-bold mt-1">Checkout ultrarrápido</span>
-        </Card>
-        <Card className="bg-[#18181b] border-zinc-800/60 p-6 flex flex-col items-center text-center">
-          <CreditCard className="w-8 h-8 text-orange-500 mb-3" />
-          <h4 className="text-zinc-500 text-xs font-black uppercase tracking-widest mb-1">Taxa de Aprovação</h4>
-          <p className="text-2xl font-black text-white">98.5%</p>
-          <span className="text-[10px] text-emerald-500 font-bold mt-1">Alta performance</span>
-        </Card>
-      </div>
     </div>
   );
 
