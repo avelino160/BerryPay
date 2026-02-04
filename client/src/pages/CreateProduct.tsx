@@ -35,7 +35,7 @@ export default function CreateProduct() {
     setImagePreview(URL.createObjectURL(file));
     const result = await uploadFile(file);
     if (result) {
-      setNewProduct(prev => ({...prev, imageUrl: `/objects-storage/${result.objectPath.replace(/^\//, '')}`}));
+      setNewProduct(prev => ({...prev, imageUrl: `/objects-cdn/${result.objectPath.replace(/^\//, '')}`}));
       toast({ title: "Imagem carregada", description: "A imagem foi salva com sucesso!" });
     } else {
       setImagePreview("");
