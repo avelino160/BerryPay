@@ -79,7 +79,14 @@ export function useUpload(options: UseUploadOptions = {}) {
         throw new Error(errorData.error || "Failed to get upload URL");
       }
 
-      return response.json();
+      const data = await response.json();
+      return {
+        ...data,
+        uploadURL: data.uploadURL,
+        objectPath: data.objectPath,
+        // Ensure compatibility with existing code that expects 'url'
+        url: data.uploadURL
+      };
     },
     []
   );

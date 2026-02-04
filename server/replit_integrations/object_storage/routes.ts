@@ -45,15 +45,13 @@ export function registerObjectStorageRoutes(app: Express): void {
         });
       }
 
-      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
-
-      // Extract object path from the presigned URL for later reference
-      const objectPath = objectStorageService.normalizeObjectEntityPath(uploadURL);
+      // Generate a unique path for the object
+      const objectKey = `public/${Date.now()}-${name}`;
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL(objectKey);
 
       res.json({
         uploadURL,
-        objectPath,
-        // Echo back the metadata for client convenience
+        objectPath: `/${objectKey}`,
         metadata: { name, size, contentType },
       });
     } catch (error) {
@@ -70,9 +68,10 @@ export function registerObjectStorageRoutes(app: Express): void {
    * This serves files from object storage. For public files, no auth needed.
    * For protected files, add authentication middleware and ACL checks.
    */
-  app.get("/objects/{*objectPath}", async (req, res) => {
+  app.get("/objects/*", async (req, res) => {
     try {
-      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      const objectPath = req.params[0] || req.path.replace("/objects/", "");
+      const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
       console.error("Error serving object:", error);
