@@ -15,6 +15,7 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   // registerObjectStorageRoutes(app);
+  setupAuth(app);
   
   app.post("/api/uploads/request-url", async (req, res) => {
     try {
