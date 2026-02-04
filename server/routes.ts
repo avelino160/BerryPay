@@ -32,12 +32,18 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/objects-storage/(.*)", async (req: any, res) => {
+  app.use("/objects-storage", async (req, res) => {
     try {
       const { ObjectStorageService } = await import("./replit_integrations/object_storage/objectStorage");
       const objectStorageService = new ObjectStorageService();
-      // Use req.params[0] with (.*) for capture
-      const objectPath = req.params[0] || "";
+      
+      // Extract the relative path from the request URL
+      const objectPath = req.path.replace(/^\//, "");
+      
+      if (!objectPath) {
+        return res.status(400).json({ error: "Object path is required" });
+      }
+
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       await objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
